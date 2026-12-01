@@ -1266,7 +1266,7 @@ const TABS = [
    subs:[['ptm','Tăng tốc PTM','zap'],['goi','Gói cước mục tiêu','box'],['duq','Phân hạng ĐUQ','store'],['ctv','CTV liên kết PSSL','users']]},
   {id:'cntt', name:'SỐ DOANH NGHIỆP', icon:'cpu', title:'Số doanh nghiệp', desc:'Dịch vụ số · HKD · eContract · Loa thanh toán · TLS/INTT · Y tế số · Giáo dục số · Dự án',
    subs:[['dvs','17 VNPT KV','trophy'],['ttkd','Dự thầu TTKDGP','briefcase'],['hkd','HKD · eContract · Loa','file'],['tls','TLS / INTT','globe'],['ytegd','Y tế số · Giáo dục số','heart']]},
-  {id:'km', name:'KHUYẾN MẠI T11', icon:'gift'},
+  {id:'km', name:'KHUYẾN MẠI T11', icon:'gift', off:true},   /* T12/2026: dừng KM Băng rộng & Di động T11 */
   {id:'calc', name:'THỬ TÍNH', icon:'calc'}
 ];
 
@@ -1289,14 +1289,14 @@ function flowCollective(base, extraLabel){
 }
 function recordChecklist(svc){
   return '<ul class="check">'+
-    CK('Thuê bao '+svc+' phát triển mới được <b>lập hợp đồng trong thời gian diễn ra chương trình</b> (01/11/2026 – 30/11/2026).')+
-    CK('<b>Hoàn công trước 23h59 ngày 02/12/2026.</b>')+
-    CK('Thuê bao có ngày lập hợp đồng và dùng thử trong tháng 10, sau đó <b>chuyển dùng thật trong tháng 11 được tính</b>.')+
+    CK('Thuê bao '+svc+' phát triển mới được <b>lập hợp đồng trong thời gian diễn ra chương trình</b> (01/12/2026 – 31/12/2026).')+
+    CK('<b>Hoàn công trước 23h59 ngày 02/01/2027.</b>')+
+    CK('Thuê bao có ngày lập hợp đồng và dùng thử trong tháng 11, sau đó <b>chuyển dùng thật trong tháng 12 được tính</b>.')+
     CK('Không tính các thuê bao <b>dùng thử, trải nghiệm</b>.', true)+
     CK('Thuê bao hoàn công nhưng sau đó <b>tạm dừng/hủy</b> thì không được ghi nhận (ngày hoàn công và ngày tạm dừng/hủy cùng trong một tháng).', true)+
   '</ul>';
 }
-const RECORD_NOTE_BR = svc => '<ul><li>Thuê bao '+svc+' PTM lập hợp đồng trong thời gian chương trình và hoàn công trước <b>23h59 ngày 2/12/2026</b>.</li><li>Không tính thuê bao dùng thử, trải nghiệm. Thuê bao lập HĐ và dùng thử tháng 10, chuyển dùng thật tháng 11 <b>được tính</b>.</li><li>Hoàn công nhưng sau đó tạm dừng/hủy (cùng trong một tháng) → <b>không được ghi nhận</b>.</li><li>Các gói cước '+svc+' PTM theo quy định hiện hành.</li><li>Sản lượng tính theo kênh phát triển của đơn vị, không bao gồm các thuê bao bán chéo ra ngoài địa bàn TP Hải Phòng.</li></ul>';
+const RECORD_NOTE_BR = svc => '<ul><li>Thuê bao '+svc+' PTM lập hợp đồng trong thời gian chương trình và hoàn công trước <b>23h59 ngày 2/01/2027</b>.</li><li>Không tính thuê bao dùng thử, trải nghiệm. Thuê bao lập HĐ và dùng thử tháng 11, chuyển dùng thật tháng 12 <b>được tính</b>.</li><li>Hoàn công nhưng sau đó tạm dừng/hủy (cùng trong một tháng) → <b>không được ghi nhận</b>.</li><li>Các gói cước '+svc+' PTM theo quy định hiện hành.</li><li>Sản lượng tính theo kênh phát triển của đơn vị, không bao gồm các thuê bao bán chéo ra ngoài địa bàn TP Hải Phòng.</li></ul>';
 
 /* =========================================================
    CHƯƠNG TRÌNH (dữ liệu lấy từ 03 tài liệu nguồn)
@@ -1308,7 +1308,7 @@ const PROGRAMS = [
   title:'Khuyến khích cá nhân phát triển mới dịch vụ Fiber',
   headline:'ĐẠT ĐÚNG NẤC – NHẬN THEO % GÓI CƯỚC THÁNG',
   types:['canhan','sanluong'], roles:['NVKD','NVKT','LDTL','CTV','KHAC'], services:['fiber'],
-  time:'01/11/2026 – 30/11/2026',
+  time:'01/12/2026 – 31/12/2026',
   who:'Toàn bộ nhân viên, CTV, kênh bán trực thuộc VTHP',
   visual: function(){ return '<div class="tblwrap"><table class="tbl"><thead><tr><th>STT</th><th>Đối tượng kênh</th><th>Điều kiện (*)</th><th class="r">Đơn giá khuyến khích</th></tr></thead><tbody>'+
     '<tr><td>1</td><td><b>NVKD địa bàn</b></td><td>Từ 7 TB trở lên</td><td class="r"><b class="money">150% gói cước tháng</b></td></tr>'+
@@ -1340,7 +1340,7 @@ const PROGRAMS = [
   title:'Khuyến khích cá nhân phát triển mới Mesh, Camera',
   headline:'VƯỢT NGƯỠNG – 100.000đ ĐẾN 120.000đ/TB',
   types:['canhan','sanluong'], roles:['NVKD','NVKT','LDTL','CTV','KHAC'], services:['mesh','camera'],
-  time:'01/11/2026 – 30/11/2026',
+  time:'01/12/2026 – 31/12/2026',
   who:'Toàn bộ nhân viên, CTV, kênh bán trực thuộc VTHP',
   visual: function(){ return '<div class="tblwrap"><table class="tbl"><thead><tr><th>STT</th><th>Đối tượng kênh</th><th>Điều kiện (*)</th><th class="r">Tiền lương đơn giá + khuyến khích</th></tr></thead><tbody>'+
     '<tr><td>1</td><td><b>NVKD địa bàn</b></td><td>Từ 5 TB trở lên</td><td class="r"><b class="money">120.000 đồng/TB vượt ngưỡng</b></td></tr>'+
@@ -1367,7 +1367,7 @@ const PROGRAMS = [
   title:'Khuyến khích thi công lắp đặt dịch vụ Mesh, Camera',
   headline:'NVKT LẮP ĐẶT VƯỢT NGƯỠNG – 100.000đ ĐẾN 120.000đ/TB',
   types:['canhan','sanluong'], roles:['NVKT'], services:['mesh','camera'],
-  time:'01/11/2026 – 30/11/2026',
+  time:'01/12/2026 – 31/12/2026',
   who:'NVKT',
   visual: function(){ return '<div class="tblwrap"><table class="tbl"><thead><tr><th>STT</th><th>Đối tượng kênh</th><th>Điều kiện (*)</th><th class="r">Tiền lương đơn giá + khuyến khích lắp đặt</th></tr></thead><tbody>'+
     '<tr><td>1</td><td><b>NVKT</b></td><td>Từ 3 – đến dưới 5 TB</td><td class="r"><b class="money">100.000 đồng/TB vượt ngưỡng</b></td></tr>'+
@@ -1790,12 +1790,13 @@ const state = { tab:'home', sub:{br:'canhan',dd:'ptm',cntt:'dvs',km:'tq'}, role:
    KHỞI TẠO NAV + FILTER
    ========================================================= */
 function renderTabs(){
-  $('#tabs').innerHTML = TABS.map(t=>'<button class="tab" data-tab="'+t.id+'">'+ic(t.icon)+'<span>'+t.name+'</span><span class="cnt hidden"></span></button>').join('');
+  $('#tabs').innerHTML = TABS.filter(t=>!t.off).map(t=>'<button class="tab" data-tab="'+t.id+'">'+ic(t.icon)+'<span>'+t.name+'</span><span class="cnt hidden"></span></button>').join('');
   $$('#tabs .tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 }
 function fillSelect(sel, list, val){ sel.innerHTML = list.map(o=>'<option value="'+o[0]+'"'+(o[0]===val?' selected':'')+'>'+esc(o[1])+'</option>').join(''); }
 
 function showTab(id, sub, noScroll){
+  if((TABS.find(x=>x.id===id)||{}).off){ id='home'; sub=null; }
   state.tab=id;
   if(sub && state.sub[id]!==undefined) state.sub[id]=sub;
   $$('#tabs .tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
@@ -1917,7 +1918,7 @@ const QUICK = [
   {t:'Tôi triển khai Giáo dục số', role:'', svc:'gd', icon:'school'}
 ];
 const TIMELINE = [
-  ['Băng rộng – Thi đua cá nhân (Fiber · Mesh/Camera · Thi công)', 11,11,''],
+  ['Băng rộng – Thi đua cá nhân (Fiber · Mesh/Camera · Thi công)', 12,12,''],
   ['Băng rộng – VTCI · Gói cước trọng điểm · Gói chu kỳ dài', 11,12,''],
   ['Di động – Tăng tốc PTM', 11,12,''],
   ['Di động – Bán gói cước mục tiêu', 11,12,'q'],
@@ -1930,7 +1931,7 @@ function renderHome(){
   const kpi=(k,ic_,v,unit,d,go)=>'<div class="kpi" '+(go.indexOf('p:')===0?'data-goto-p="'+go.slice(2)+'"':'data-goto="'+go+'"')+'><div class="kl"><span class="ic">'+ic(ic_)+'</span>'+k+'</div>'+(unit!==null?'<div class="kv">'+v+'<small>'+unit+'</small></div>':'<div class="kv txt">'+v+'</div>')+'<div class="kd">'+d+'</div></div>';
   const grp=(id,icn,name,chips,desc)=>'<div class="group" data-goto="'+id+'"><span class="go">'+ic('arrow')+'</span><div class="gic">'+ic(icn)+'</div><h3>'+name+'</h3><div class="muted" style="font-size:13.5px">'+desc+'</div><div class="chips">'+chips.map(c=>'<span class="chip" data-goto="'+id+':'+c[1]+'" role="button" tabindex="0">'+c[0]+'</span>').join('')+'</div></div>';
   let h='';
-  h+='<div class="hero"><h1>CẨM NANG CƠ CHẾ THÚC ĐẨY QUÝ IV/2026</h1><div style="margin-top:6px;font-weight:700;color:#FFD166">Áp dụng trong Tháng 11/2026</div></div>';
+  h+='<div class="hero"><h1>CẨM NANG CƠ CHẾ THÚC ĐẨY QUÝ IV/2026</h1><div style="margin-top:6px;font-weight:700;color:#FFD166">Áp dụng trong Tháng 12/2026</div></div>';
   h+='<div class="kpis">'+
      kpi('FIBER','wifi','13.116',' TB','Mục tiêu PTM Quý 4/2026','br:canhan')+
      kpi('MYTV','tv','18.111',' TB','Mục tiêu PTM Quý 4/2026','br:canhan')+
@@ -1945,8 +1946,7 @@ function renderHome(){
      grp('dd','phone','DI ĐỘNG',[['PTM','ptm'],['Gói cước mục tiêu','goi'],['ĐUQ','duq'],['CTV','ctv']],'Bứt phá thuê bao mới · Bán gói · Phân hạng kênh')+
      grp('cntt','cpu','SỐ DOANH NGHIỆP',[['17 VNPT KV','dvs'],['Dự thầu TTKDGP','ttkd'],['HKD','hkd'],['eContract','hkd'],['Loa thanh toán','hkd'],['TLS/INTT','tls'],['Y tế số','ytegd'],['Giáo dục số','ytegd']],'Dịch vụ số · Y tế số · Giáo dục số · Dự án')+
      '</div>'+
-     '<div class="km-banner" data-goto="km:tq"><div class="bi">'+ic('gift')+'</div><div><h4>KHUYẾN MẠI BR-CĐ THÁNG 11/2026 – HOÀN TIỀN CHO KHÁCH HÀNG</h4><p>5 nhóm chính sách · Lập HĐ 01/11 – 30/11/2026 · Nghiệm thu trên ĐHSXKD trước 30/11/2026 · Quà tặng: Tiền mặt</p></div><div class="bv">700.000 VNĐ<small>mức cao nhất / TB PTM</small></div></div>'+
-     '<div class="km-banner" data-goto="km:dd-tq"><div class="bi">'+ic('phone')+'</div><div><h4>KHUYẾN MẠI DI ĐỘNG THÁNG 11/2026 – QUÀ TẶNG TIỀN MẶT CHO KHÁCH HÀNG</h4><p>2 chương trình · Hòa mạng mới 01/11 – 30/11/2026 · Gói từ 100.000đ hoặc DN từ 50 TB · Nhận tiền 01/12 – 31/12/2026</p></div><div class="bv">900.000đ<small>mức cao nhất (VIP499 · Gói 12T)</small></div></div>';
+     '';   /* T12/2026: đã dừng 2 chương trình khuyến mại BR & DĐ tháng 11 – bỏ banner */
 
   h+='<div class="sec-title">'+ic('book')+'Quy tắc đọc nhanh</div><div class="flow">'+
      [['Bạn thuộc đối tượng nào?'],['Bạn đang làm dịch vụ nào?'],['Điều kiện cần đạt?'],['Mức khuyến khích?'],['Thuê bao/dự án có được ghi nhận?'],['Làm đúng – hoàn công/nghiệm thu – nhận khuyến khích']].map((s,i)=>'<div class="st"><div class="n">'+'①②③④⑤⑥'[i]+'</div><b>'+s[0]+'</b></div>').join('')+'</div>';
@@ -2049,7 +2049,7 @@ function buildIndex(){
     const raw=[p.title,p.headline,p.time,p.target||'',p.who,stripHtml(p.visual()),stripHtml(b.what),stripHtml(b.who),stripHtml(b.how),stripHtml(b.reach),stripHtml(b.money),stripHtml(b.note),p.remember.join(' · '),
       p.roles.map(r=>ROLE_NAME[r]).join(', '),p.services.map(s=>SVC_NAME[s]).join(', '),p.types.map(t=>TYPE_INFO[t][0]).join(', ')].join(' · ');
     return {p, raw, n:norm(raw), nt:norm(p.title)};
-  }).concat(kmIndex()).concat(ddIndex());
+  });   /* T12/2026: bỏ chỉ mục khuyến mại T11 (đã dừng) */
 }
 function hl(text, q){
   const nt=norm(text), nq=norm(q); const i=nt.indexOf(nq);
