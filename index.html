@@ -379,7 +379,7 @@ footer.foot{text-align:center;font-size:12px;color:var(--ink-3);padding:0 16px 2
         <p>Truy cập nhanh các ứng dụng điều hành nghiệp vụ</p>
       </div>
       <div class="legend">
-        <span class="tag tag-ok"><i></i>Đăng nhập một lần (SSO) cho 4 ứng dụng</span>
+        <span class="tag tag-ok"><i></i>Đăng nhập một lần (SSO) cho 3 ứng dụng</span>
       </div>
     </div>
 
@@ -393,9 +393,9 @@ footer.foot{text-align:center;font-size:12px;color:var(--ink-3);padding:0 16px 2
         Đăng nhập một lần
       </h2>
       <ul>
-        <li>Đã đăng nhập tại Cổng thì mở cả 4 ứng dụng <b>không cần nhập lại</b> tài khoản.</li>
+        <li>Đã đăng nhập tại Cổng thì mở cả 3 ứng dụng <b>không cần nhập lại</b> tài khoản.</li>
         <li><b>Đăng xuất trong ứng dụng con</b>: rời ứng dụng đó và quay về Cổng, vẫn giữ đăng nhập.</li>
-        <li><b>Sign out tại Cổng</b>: kết thúc phiên ở Cổng và cả 4 ứng dụng.</li>
+        <li><b>Sign out tại Cổng</b>: kết thúc phiên ở Cổng và cả 3 ứng dụng.</li>
         <li>Cổng dành cho tài khoản đăng nhập một lần. Các tài khoản khác đăng nhập trực tiếp tại từng ứng dụng.</li>
         <li>Phiên chỉ tồn tại trong tab này; đóng tab/trình duyệt, hoặc <span id="idleMins">30</span> phút không thao tác, phải đăng nhập lại.</li>
       </ul>
@@ -436,7 +436,7 @@ const ACCOUNTS = Object.freeze({
 const APPS = Object.freeze([
   { id: 'coche', no: 1, name: 'Cơ chế - Chính sách', url: 'Coche-Tinhluong/index.html', desc: 'Tra cứu nội dung cơ chế, chính sách.', icon: 'doc', notice: 'Áp dụng trong Tháng 12/2026' },
   { id: '90nd',  no: 2, name: '90 Ngày đêm',         url: '90Ngaydem/index.html',       desc: 'Theo dõi chương trình 90 Ngày đêm.', icon: 'target', asOf: 'ngày 28/11/2026' },
-  { id: 'bhtl',  no: 3, name: 'Bán hàng tổng lực',   url: 'Banhangtongluc/index.html',  desc: 'Theo dõi chương trình Bán hàng tổng lực.', icon: 'growth', asOf: 'ngày 24/11/2026' },
+  { id: 'bhtl',  no: 3, name: 'Bán hàng tổng lực',   url: 'Banhangtongluc/index.html',  desc: 'Theo dõi chương trình Bán hàng tổng lực.', icon: 'growth', asOf: 'ngày 24/11/2026', hidden: true },
   { id: 'dtt',   no: 4, name: 'Điểm tin tuần',       url: 'Diemtintuan/index.html',     desc: 'Xem điểm tin tổng hợp hằng tuần.', icon: 'news', asOf: 'ngày 14/11/2026', hidden: true },
   { id: 'bcs',   no: 5, name: 'Kết quả BCS điều hành', url: 'BCS-Dieuhanh/index.html',   desc: 'Dashboard điều hành sản xuất kinh doanh VNPT Hải Phòng.', icon: 'dash', asOf: 'tháng 10/2026' },
   { id: 'luong', no: 6, name: 'Tạm tính lương trong tháng', url: 'TamTinhLuong/index.html', desc: 'Dashboard theo dõi sản lượng và tạm tính tiền lương.', icon: 'wallet', notice: 'Số liệu lương Tháng 11/2026 dịch vụ BR-CĐ (tạm tính đến 21/11/2026)', noSso: true, tag: 'Đăng nhập bằng mã HRM' }
