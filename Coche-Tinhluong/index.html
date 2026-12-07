@@ -1262,8 +1262,8 @@ const TABS = [
   {id:'home', name:'TRANG CHỦ', icon:'home'},
   {id:'br', name:'BĂNG RỘNG', icon:'wifi', title:'Băng rộng cố định', desc:'',
    subs:[['canhan','Thi đua Cá nhân - vượt ngưỡng','user'],['vtci','Chương trình VTCI','heart'],['trongdiem','Gói cước trọng điểm','medal'],['chukydai','Gói chu kỳ dài','calendar']]},
-  {id:'dd', name:'DI ĐỘNG', icon:'phone', title:'Di động', desc:'Bứt phá thuê bao mới · Gói cước mục tiêu · Phân hạng ĐUQ · CTV liên kết PSSL',
-   subs:[['ptm','Tăng tốc PTM','zap'],['goi','Gói cước mục tiêu','box'],['duq','Phân hạng ĐUQ','store'],['ctv','CTV liên kết PSSL','users']]},
+  {id:'dd', name:'DI ĐỘNG', icon:'phone', title:'Di động', desc:'Đơn giá tiền lương · Kênh nội bộ & ĐUQ · Bứt phá thuê bao mới · Gói mục tiêu · Phân hạng ĐUQ · CTV liên kết · Vượt mức cơ bản',
+   subs:[['luong','Đơn giá tiền lương','money'],['kenh','Kênh nội bộ & ĐUQ','store'],['ptm','Tăng tốc PTM','zap'],['goi','Gói cước mục tiêu','box'],['duq','Phân hạng ĐUQ','trophy'],['ctv','CTV liên kết PSSL','users'],['vuot','Vượt mức cơ bản','medal']]},
   {id:'cntt', name:'SỐ DOANH NGHIỆP', icon:'cpu', title:'Số doanh nghiệp', desc:'Dịch vụ số · HKD · eContract · Loa thanh toán · TLS/INTT · Y tế số · Giáo dục số · Dự án',
    subs:[['dvs','17 VNPT KV','trophy'],['ttkd','Dự thầu TTKDGP','briefcase'],['hkd','HKD · eContract · Loa','file'],['tls','TLS / INTT','globe'],['ytegd','Y tế số · Giáo dục số','heart']]},
   {id:'km', name:'KHUYẾN MẠI T11', icon:'gift', off:true},   /* T12/2026: dừng KM Băng rộng & Di động T11 */
@@ -1324,7 +1324,7 @@ const PROGRAMS = [
     how:'<p>Phát triển mới thuê bao Fiber đạt điều kiện (*) theo đối tượng kênh.</p>',
     reach:'<ul><li>NVKD địa bàn: <b>từ 7 TB</b>.</li><li>NVKT địa bàn: <b>từ 4 – dưới 7 TB</b>; <b>từ 7 TB</b>.</li><li>Chức danh còn lại: <b>từ 3 – dưới 7 TB</b>; <b>từ 7 TB</b>.</li></ul>',
     money:'<ul><li><b class="money">100% gói cước tháng</b> hoặc <b class="money">150% gói cước tháng</b> theo nấc.</li><li>Giá trị khuyến khích = Số lượng thuê bao PTM vượt định mức theo điều kiện (*) × Đơn giá khuyến khích.</li><li>TB có doanh thu từ 2.000.000 đ/tháng trở lên: theo VB 1358/VNPT HPG-NSTH ngày 06/4/2026.</li></ul>',
-    note:'<ul><li>Ghi nhận các thuê bao phát triển mới trong thời gian triển khai chương trình.</li><li><b>Không bao gồm thuê bao dùng thử.</b></li></ul>'+SRC
+    note:'<ul><li>Ghi nhận các thuê bao phát triển mới trong thời gian triển khai chương trình.</li><li>Lập hợp đồng trong thời gian chương trình (01/12/2026 – 31/12/2026) và <b>hoàn công trước 23h59 ngày 02/01/2027</b>.</li><li><b>Không bao gồm thuê bao dùng thử.</b></li></ul>'+SRC
   },
   remember:['Xác định đúng chức danh: NVKD / NVKT / chức danh còn lại','Đạt đúng nấc điều kiện (*) – mức 100% hoặc 150% gói cước tháng','TB doanh thu từ 2.000.000đ/tháng áp dụng VB 1358/VNPT HPG-NSTH'],
   tier:function(role,n){
@@ -1353,7 +1353,7 @@ const PROGRAMS = [
     how:'<p>Phát triển mới thuê bao Mesh, Camera đạt điều kiện (*).</p>',
     reach:'<ul><li>NVKD địa bàn: <b>từ 5 TB</b> trở lên.</li><li>Chức danh còn lại: <b>từ 3 – dưới 5 TB</b>; <b>từ 5 TB</b> trở lên.</li></ul>',
     money:'<ul><li><b class="money">100.000 đồng/TB vượt ngưỡng</b> (chức danh còn lại, 3 – dưới 5 TB).</li><li><b class="money">120.000 đồng/TB vượt ngưỡng</b> (từ 5 TB trở lên).</li><li>Giá trị = Số TB PTM vượt định mức theo điều kiện (*) × Đơn giá.</li></ul>',
-    note:'<ul><li>Ghi nhận TB phát triển mới trong thời gian triển khai chương trình.</li><li><b>Không bao gồm thuê bao dùng thử.</b></li></ul>'+SRC
+    note:'<ul><li>Ghi nhận TB phát triển mới trong thời gian triển khai chương trình.</li><li>Lập hợp đồng trong thời gian chương trình (01/12/2026 – 31/12/2026) và <b>hoàn công trước 23h59 ngày 02/01/2027</b>.</li><li><b>Không bao gồm thuê bao dùng thử.</b></li></ul>'+SRC
   },
   remember:['NVKD từ 5 TB; chức danh còn lại từ 3 TB','Đơn giá tính trên TB vượt ngưỡng: 100.000đ hoặc 120.000đ','Không tính thuê bao dùng thử'],
   tier:function(role,n){
@@ -1379,7 +1379,7 @@ const PROGRAMS = [
     how:'<p>Thi công lắp đặt thuê bao Mesh, Camera đạt điều kiện (*).</p>',
     reach:'<ul><li>Từ <b>3 – dưới 5 TB</b>.</li><li>Từ <b>5 TB</b> trở lên.</li></ul>',
     money:'<ul><li><b class="money">100.000 đồng/TB vượt ngưỡng</b> (3 – dưới 5 TB).</li><li><b class="money">120.000 đồng/TB vượt ngưỡng</b> (từ 5 TB).</li><li>Giá trị = Số TB PTM vượt định mức theo điều kiện (*) × Đơn giá.</li></ul>',
-    note:'<ul><li>Ghi nhận TB phát triển mới trong thời gian triển khai chương trình.</li><li><b>Không bao gồm thuê bao dùng thử.</b></li></ul>'+SRC
+    note:'<ul><li>Ghi nhận TB phát triển mới trong thời gian triển khai chương trình.</li><li>Lập hợp đồng trong thời gian chương trình (01/12/2026 – 31/12/2026) và <b>hoàn công trước 23h59 ngày 02/01/2027</b>.</li><li><b>Không bao gồm thuê bao dùng thử.</b></li></ul>'+SRC
   },
   remember:['Áp dụng cho NVKT thi công lắp đặt','3 – dưới 5 TB: 100.000đ; từ 5 TB: 120.000đ/TB vượt ngưỡng','Không tính thuê bao dùng thử'],
   tier:function(role,n){ if(n>=5) return {ok:1,t:'NVKT · từ 5 TB trở lên → 120.000 đồng/TB vượt ngưỡng'}; if(n>=3) return {ok:1,t:'NVKT · từ 3 – dưới 5 TB → 100.000 đồng/TB vượt ngưỡng'}; return {ok:0,t:'NVKT thi công: điều kiện từ 3 TB trở lên – chưa đạt'}; },
@@ -1466,37 +1466,135 @@ const PROGRAMS = [
   remember:['Gói Home 1 / HomeTV 1 / Home Cam 1 (kể cả Mesh) chu kỳ 18/20, 24/27, 36/41 tháng – chỉ PTM, không áp dụng chuyển đổi','ĐTC 18–<21 tháng: 500.000đ · 21–<36 tháng: 700.000đ · từ 36 tháng: 900.000đ/TB','Địa bàn phải thực tăng BRCĐ > 0 trong tháng xét; ưu tiên hơn các chương trình khuyến khích khác']
 },
 
-/* ======================= DI ĐỘNG ======================= */
+/* ======================= DI ĐỘNG (T12/2026 – nguồn: Các chương trình cho VNP PTM T12.2026) ======================= */
+{
+  id:'dd-luong', tab:'dd', sub:'luong', icon:'money',
+  title:'Đơn giá tiền lương phát triển mới di động',
+  headline:'PTM 20.000đ · MNP 50.000đ · HSSV/CÔNG NHÂN 20.000đ · BÁN GÓI ĐẾN 40%',
+  types:['canhan','sanluong','doanhthu'], roles:['NVKD','NVKT','LDTL','CTV'], services:['didong','goicuoc'],
+  time:'01/12/2026 – 31/12/2026',
+  who:'Kênh nội bộ: NVKD, NVKT, LĐTL, CTV',
+  visual: function(){ return '<div class="grid3">'+
+      '<div class="mcard"><div class="mt"><span class="ic">'+ic('sim')+'</span>Thuê bao phát triển mới</div><div class="mv">20.000<small>đ/TB</small></div><div class="md">Không gồm trả trước chuyển trả sau, TB MNP.</div></div>'+
+      '<div class="mcard hl"><div class="mt"><span class="ic">'+ic('phone')+'</span>Thuê bao MNP</div><div class="mv">50.000<small>đ/TB</small></div><div class="md">Chuyển mạng thành công + gói tháng ≥ 70.000đ trong tháng N.</div></div>'+
+      '<div class="mcard"><div class="mt"><span class="ic">'+ic('school')+'</span>HSSV / công nhân</div><div class="mv">20.000<small>đ/TB</small></div><div class="md">Gói tháng ≥ 50.000đ trong tháng kích hoạt; 15–30 tuổi.</div></div>'+
+    '</div>'+
+    '<div class="h-sub">'+ic('box')+'Bán gói trên thuê bao PTM – tăng 120% khuyến khích mới (CV 5627)</div>'+
+    '<div class="tblwrap"><table class="tbl"><thead><tr><th>Nội dung</th><th class="r">Đơn giá tiền lương/Thù lao</th><th class="r">Khuyến khích</th><th class="r">Tổng đơn giá</th></tr></thead><tbody>'+
+      '<tr><td>Bán gói tháng</td><td class="r">10% giá gói</td><td class="r">18% giá gói</td><td class="r"><b class="money">28%</b></td></tr>'+
+      '<tr><td>Gói chu kỳ dài – tổng DT bán gói CKD trên TB trả trước + trả sau PTM <b>&lt; 10.000.000đ</b></td><td class="r">10% giá gói</td><td class="r">24% giá gói</td><td class="r"><b class="money">34%</b></td></tr>'+
+      '<tr><td>Gói chu kỳ dài – tổng DT bán gói CKD trên TB trả trước + trả sau PTM <b>≥ 10.000.000đ</b></td><td class="r">10% giá gói</td><td class="r">30% giá gói</td><td class="r"><b class="money">40%</b></td></tr>'+
+    '</tbody></table></div>'; },
+  blocks:{
+    what:'<p><b>Đơn giá tiền lương/thù lao và khuyến khích</b> cho phát triển mới thuê bao di động và bán gói trên thuê bao phát triển mới.</p>',
+    who:'<p>Cá nhân kênh nội bộ: <b>NVKD, NVKT, LĐTL, CTV</b>.</p>',
+    how:'<p><b>1. Thuê bao phát triển mới – 20.000 đồng/TB</b> <i>(không bao gồm di động trả trước chuyển trả sau, thuê bao MNP)</i>:</p>'+
+      '<ul><li><b>Thuê bao trả trước:</b><ul>'+
+        '<li>Đăng ký thông tin qua <b>One App</b>.</li>'+
+        '<li>Thông tin thuê bao được phê duyệt tính chính xác (Đạt) trong <b>72h</b> kể từ thời điểm đăng ký thông tin (ĐK1).</li>'+
+        '<li>Kích hoạt sử dụng dịch vụ (bấm 900) trong <b>24h</b> kể từ thời điểm đăng ký thông tin (ĐK2).</li>'+
+        '<li>Có đăng ký sử dụng dịch vụ MI/gói cước (bao gồm cả gói ngày/tuần/tháng) trong tháng kích hoạt (ĐK3).</li>'+
+        '<li>Phát sinh cước TKC tối thiểu <b>30.000 VNĐ</b> và hoạt động tối thiểu <b>3 ngày</b>. Thuê bao hoạt động khi có phát sinh cước hoặc lưu lượng: data, cuộc gọi, nhắn tin đến thuê bao di động hoặc cố định tất cả các mạng (ĐK4).</li>'+
+        '<li>Không bao gồm đơn hàng giới thiệu của điểm bán lẻ, ĐUQ, VNPost và sim kích hoạt sẵn đăng ký lại TTTB.</li></ul></li>'+
+      '<li><b>Thuê bao trả sau:</b> có đầy đủ hồ sơ theo quy định; mua các gói cước trong tháng hòa mạng.</li></ul>'+
+      '<p><b>2. Phát triển mới thuê bao MNP – 50.000 đồng/TB:</b></p><ul><li>Thuê bao trả trước MNP chuyển mạng thành công và mua gói cước có giá trị gói tháng từ <b>70.000đ</b> trở lên trong tháng N.</li><li>Khuyến khích cho nhân viên nhập yêu cầu chuyển mạng bằng user CCBS, mail Tập đoàn, Eload các kênh do nhân viên quản lý.</li></ul>'+
+      '<p><b>3. Khách hàng mục tiêu (HSSV/công nhân) – 20.000 đồng/TB:</b></p><ul><li>Mua gói cước tháng từ <b>50.000đ</b> trở lên trong tháng kích hoạt.</li><li>Thuê bao trong độ tuổi <b>15–30 tuổi</b>.</li></ul>'+
+      '<p><b>4. Bán gói trên thuê bao phát triển mới:</b></p><ul><li>User kích hoạt SIM <b>trùng với user bán gói</b>.</li><li>Bán gói qua <b>cross cell, One App</b>.</li><li>Thực hiện bán gói <b>trong tháng kích hoạt</b>.</li></ul>',
+    reach:'<ul><li>Gói tháng: 10% tiền lương + 18% khuyến khích = <b>28%</b> giá gói.</li><li>Gói chu kỳ dài: tổng DT bán gói CKD trên TB trả trước + trả sau PTM <b>&lt; 10 triệu</b> → <b>34%</b>; <b>≥ 10 triệu</b> → <b>40%</b> giá gói.</li></ul>',
+    money:'<table class="tbl"><thead><tr><th>Nội dung</th><th class="r">Tổng đơn giá</th></tr></thead><tbody>'+
+      '<tr><td>Thuê bao phát triển mới</td><td class="r"><b class="money">20.000đ/TB</b></td></tr>'+
+      '<tr><td>Thuê bao MNP</td><td class="r"><b class="money">50.000đ/TB</b></td></tr>'+
+      '<tr><td>HSSV/công nhân</td><td class="r"><b class="money">20.000đ/TB</b></td></tr>'+
+      '<tr><td>Bán gói tháng</td><td class="r"><b class="money">28% giá gói</b></td></tr>'+
+      '<tr><td>Gói chu kỳ dài (DT &lt; 10 triệu / ≥ 10 triệu)</td><td class="r"><b class="money">34% / 40% giá gói</b></td></tr></tbody></table>',
+    note:'<ul><li>Bán gói trên TB PTM áp dụng mức <b>tăng 120% khuyến khích mới theo CV 5627</b>.</li><li>Mức 34%/40% xác định theo <b>tổng doanh thu bán gói chu kỳ dài</b> trên thuê bao trả trước + trả sau PTM.</li></ul>'+SRC
+  },
+  remember:['TB PTM 20.000đ · MNP 50.000đ · HSSV/công nhân 20.000đ','Trả trước: One App, duyệt Đạt trong 72h, bấm 900 trong 24h, có gói trong tháng, TKC ≥ 30.000đ và hoạt động ≥ 3 ngày','Bán gói: tháng 28% · CKD 34% (DT < 10 triệu) / 40% (DT ≥ 10 triệu) – user kích hoạt trùng user bán gói'],
+  calc:'c-ddluong'
+},
+{
+  id:'dd-noibo', tab:'dd', sub:'kenh', icon:'user',
+  title:'Kênh nội bộ – bổ sung khen thưởng tới cá nhân',
+  headline:'TỔNG DOANH THU BÁN GÓI CÀNG CAO – TỶ LỆ KHEN THƯỞNG CÀNG LỚN (3% → 10%)',
+  types:['canhan','doanhthu'], roles:['NVKD','NVKT','LDTL','CTV'], services:['didong','goicuoc'],
+  time:'01/12/2026 – 31/12/2026',
+  who:'Cá nhân kênh nội bộ',
+  visual: function(){ return '<div class="h-sub" style="margin-top:0">'+ic('zap')+'4 nấc theo tổng doanh thu bán gói/điểm</div>'+
+    '<div class="stairs">'+
+      '<div class="stair s1"><span class="sn">NẤC 1</span><div class="sv">3%</div><div class="sl">5 – dưới 20 triệu</div></div>'+
+      '<div class="stair s2"><span class="sn">NẤC 2</span><div class="sv">5%</div><div class="sl">20 – dưới 30 triệu</div></div>'+
+      '<div class="stair s3"><span class="sn">NẤC 3</span><div class="sv">7%</div><div class="sl">30 – dưới 60 triệu</div></div>'+
+      '<div class="stair s3"><span class="sn">NẤC 4</span><div class="sv">10%</div><div class="sl">Từ 60 triệu trở lên</div></div>'+
+    '</div>'; },
+  blocks:{
+    what:'<p>Kênh nội bộ – <b>bổ sung khen thưởng tới cá nhân</b> theo tổng doanh thu bán gói/điểm.</p>',
+    who:'<p>Cá nhân thuộc <b>kênh nội bộ</b>.</p>',
+    how:'<p>Khen thưởng theo <b>tổng doanh thu bán gói/điểm</b> của cá nhân trong tháng.</p>',
+    reach:'<ul><li>Từ 5 triệu đến dưới 20 triệu đồng</li><li>Từ 20 triệu đến dưới 30 triệu đồng</li><li>Từ 30 triệu đến dưới 60 triệu đồng</li><li>Từ 60 triệu đồng trở lên</li></ul>',
+    money:'<table class="tbl"><thead><tr><th>STT</th><th>Tổng doanh thu bán gói/điểm</th><th class="r">Đơn giá khen thưởng</th></tr></thead><tbody>'+
+      '<tr><td>1</td><td>Từ 60 triệu đồng trở lên</td><td class="r"><b class="money">10%</b></td></tr>'+
+      '<tr><td>2</td><td>Từ 30 triệu đồng đến dưới 60 triệu đồng</td><td class="r"><b class="money">7%</b></td></tr>'+
+      '<tr><td>3</td><td>Từ 20 triệu đồng đến dưới 30 triệu đồng</td><td class="r"><b class="money">5%</b></td></tr>'+
+      '<tr><td>4</td><td>Từ 5 triệu đồng đến dưới 20 triệu đồng</td><td class="r"><b class="money">3%</b></td></tr></tbody></table>',
+    note:'<ul><li>Dưới 5 triệu đồng: không thuộc bảng khen thưởng bổ sung.</li></ul>'+SRC
+  },
+  remember:['Tổng DT bán gói/điểm: ≥ 60 tr → 10% · 30–<60 tr → 7% · 20–<30 tr → 5% · 5–<20 tr → 3%'],
+  calc:'c-ddnoibo'
+},
+{
+  id:'dd-duq-thulao', tab:'dd', sub:'kenh', icon:'store',
+  title:'Kênh ĐUQ – bổ sung thù lao trên tổng doanh thu bán gói ĐUQ',
+  headline:'THÙ LAO ĐUQ 17% → 22% THEO TỔNG DOANH THU BÁN GÓI',
+  types:['canhan','doanhthu'], roles:['DUQ'], services:['duq','goicuoc'],
+  time:'01/12/2026 – 31/12/2026',
+  who:'Đại lý ủy quyền (ĐUQ)',
+  visual: function(){ return '<div class="h-sub" style="margin-top:0">'+ic('store')+'5 nấc theo tổng doanh thu bán gói/điểm</div>'+
+    '<div class="stairs">'+
+      '<div class="stair s1"><span class="sn">NẤC 1</span><div class="sv">17%</div><div class="sl">1 – dưới 10 triệu</div></div>'+
+      '<div class="stair s1"><span class="sn">NẤC 2</span><div class="sv">18%</div><div class="sl">10 – dưới 20 triệu</div></div>'+
+      '<div class="stair s2"><span class="sn">NẤC 3</span><div class="sv">19%</div><div class="sl">20 – dưới 30 triệu</div></div>'+
+      '<div class="stair s2"><span class="sn">NẤC 4</span><div class="sv">20%</div><div class="sl">30 – dưới 60 triệu</div></div>'+
+      '<div class="stair s3"><span class="sn">NẤC 5</span><div class="sv">22%</div><div class="sl">Từ 60 triệu trở lên</div></div>'+
+    '</div>'; },
+  blocks:{
+    what:'<p>Kênh ĐUQ – <b>bổ sung thù lao trên tổng doanh thu bán gói ĐUQ</b>.</p>',
+    who:'<p><b>Đại lý ủy quyền (ĐUQ)</b>.</p>',
+    how:'<p>Thù lao tính theo <b>tổng doanh thu bán gói/điểm</b> của ĐUQ.</p>',
+    reach:'<ul><li>1 – dưới 10 triệu · 10 – dưới 20 triệu · 20 – dưới 30 triệu · 30 – dưới 60 triệu · từ 60 triệu trở lên</li></ul>',
+    money:'<table class="tbl"><thead><tr><th>STT</th><th>Tổng doanh thu bán gói/điểm</th><th class="r">Đơn giá khuyến khích</th></tr></thead><tbody>'+
+      '<tr><td>1</td><td>Từ 60 triệu đồng trở lên</td><td class="r"><b class="money">22%</b></td></tr>'+
+      '<tr><td>2</td><td>Từ 30 triệu đồng đến dưới 60 triệu đồng</td><td class="r"><b class="money">20%</b></td></tr>'+
+      '<tr><td>3</td><td>Từ 20 triệu đồng đến dưới 30 triệu đồng</td><td class="r"><b class="money">19%</b></td></tr>'+
+      '<tr><td>4</td><td>Từ 10 triệu đồng đến dưới 20 triệu đồng</td><td class="r"><b class="money">18%</b></td></tr>'+
+      '<tr><td>5</td><td>Từ 1 triệu đồng đến dưới 10 triệu đồng</td><td class="r"><b class="money">17%</b></td></tr></tbody></table>',
+    note:'<ul><li>Dưới 1 triệu đồng: không thuộc bảng thù lao bổ sung.</li></ul>'+SRC
+  },
+  remember:['Tổng DT bán gói ĐUQ: ≥ 60 tr 22% · 30–<60 tr 20% · 20–<30 tr 19% · 10–<20 tr 18% · 1–<10 tr 17%'],
+  calc:'c-ddduq'
+},
 {
   id:'dd-ptm', tab:'dd', sub:'ptm', icon:'zap',
   title:'Tăng tốc phát triển – Bứt phá thuê bao mới',
   headline:'CÀNG NHIỀU THUÊ BAO ĐỦ ĐIỀU KIỆN – ĐƠN GIÁ CÀNG CAO',
-  types:['canhan','sanluong'], roles:['NVKD','LDTL','CTV','DUQ','VNPOST'], services:['didong'],
-  time:'01/11/2026 – 31/12/2026',
-  who:'NVKD, LĐTL, CTV, ĐUQ/VNPost',
+  types:['canhan','sanluong'], roles:['NVKD','NVKT','LDTL','CTV','DUQ'], services:['didong'],
+  time:'01/12/2026 – 31/12/2026',
+  who:'Cá nhân / ĐUQ',
   visual: function(){ return '<div class="h-sub" style="margin-top:0">'+ic('zap')+'3 nấc tăng tốc</div>'+
     '<div class="stairs">'+
       '<div class="stair s1"><span class="sn">NẤC 1</span><div class="sv">10.000<small>đ/TB</small></div><div class="sl">Dưới 10 TB</div></div>'+
       '<div class="stair s2"><span class="sn">NẤC 2</span><div class="sv">12.000<small>đ/TB</small></div><div class="sl">Từ 10 đến dưới 20 TB</div></div>'+
       '<div class="stair s3"><span class="sn">NẤC 3</span><div class="sv">15.000<small>đ/TB</small></div><div class="sl">Từ 20 TB trở lên</div></div>'+
     '</div>'+
-    '<div class="grid2" style="margin-top:16px">'+
-      '<div class="mcard"><div class="mt"><span class="ic">'+ic('sim')+'</span>TB PTM đủ điều kiện</div><div class="md">Thuê bao PTM <b>không mua gói trong tháng</b> nhưng:<ul style="margin:6px 0 0;padding-left:18px"><li>Phát sinh tiêu dùng TKC <b>&gt;= 10.000 đồng</b></li><li><b>HOẶC</b> nạp thẻ tối thiểu <b>50.000 đồng</b> theo 5917</li></ul>trên địa bàn Hải Phòng.</div></div>'+
-      '<div class="tblwrap"><table class="tbl"><thead><tr><th>Số lượng TB PTM đủ điều kiện</th><th class="r">Đơn giá khuyến khích (đồng/TB)</th></tr></thead><tbody>'+
-        '<tr><td>Từ 20 thuê bao trở lên</td><td class="r"><b class="money">15.000</b></td></tr>'+
-        '<tr><td>Từ 10 đến dưới 20 thuê bao</td><td class="r"><b class="money">12.000</b></td></tr>'+
-        '<tr><td>Dưới 10 thuê bao</td><td class="r"><b class="money">10.000</b></td></tr>'+
-      '</tbody></table></div>'+
-    '</div>'; },
+    '<div class="mcard" style="margin-top:16px"><div class="mt"><span class="ic">'+ic('sim')+'</span>TB PTM đủ điều kiện</div><div class="md">Thuê bao PTM <b>không mua gói trong tháng</b> nhưng phát sinh tiêu dùng TKC <b>&gt;= 10.000 đồng</b> <b>HOẶC</b> nạp thẻ tối thiểu <b>50.000 đồng</b> theo 5917 trên địa bàn Hải Phòng.</div></div>'; },
   blocks:{
-    what:'<p>Chương trình <b>“Tăng tốc phát triển – Bứt phá thuê bao mới”</b>: bổ sung khuyến khích cho TB di động PTM.</p>',
-    who:'<p><b>NVKD, LĐTL, CTV, ĐUQ/VNPost</b> có đầy đủ thông tin trên hệ thống.</p>',
-    how:'<p>Phát triển TB mới <b>không mua gói trong tháng</b> nhưng có phát sinh tiêu dùng <b>TKC &gt;= 10.000 đồng</b> hoặc <b>nạp thẻ tối thiểu 50.000 đồng theo 5917</b> trên địa bàn Hải Phòng.</p>',
+    what:'<p>Chương trình <b>“Tăng tốc phát triển – Bứt phá thuê bao mới”</b> – cá nhân/ĐUQ.</p>',
+    who:'<p><b>Cá nhân / ĐUQ</b>.</p>',
+    how:'<p>Bổ sung khuyến khích cho các TB PTM <b>không mua gói trong tháng</b> nhưng có phát sinh tiêu dùng <b>TKC &gt;= 10.000 đồng</b> hoặc <b>nạp thẻ tối thiểu 50.000 đồng theo 5917</b> trên địa bàn Hải Phòng.</p>',
     reach:'<ul><li>Dưới 10 TB</li><li>Từ 10 đến dưới 20 TB</li><li>Từ 20 TB trở lên</li></ul>',
     money:'<ul><li>Dưới 10 TB: <b class="money">10.000 đ/TB</b></li><li>10 – dưới 20 TB: <b class="money">12.000 đ/TB</b></li><li>Từ 20 TB: <b class="money">15.000 đ/TB</b></li></ul>',
-    note:'<ul><li>Chỉ áp dụng cho TB PTM <b>không mua gói</b> trong tháng.</li><li>Người hưởng phải có <b>đầy đủ thông tin trên hệ thống</b>.</li><li>Thời gian áp dụng: <b>từ 01/11/2026 đến hết 31/12/2026</b>.</li></ul>'+SRC
+    note:'<ul><li>Chỉ áp dụng cho TB PTM <b>không mua gói</b> trong tháng.</li></ul>'+SRC
   },
-  remember:['TB PTM không mua gói nhưng TKC >= 10.000đ hoặc nạp thẻ >= 50.000đ theo 5917','Phát sinh trên địa bàn Hải Phòng','Người bán có đầy đủ thông tin trên hệ thống'],
+  remember:['TB PTM không mua gói nhưng TKC >= 10.000đ hoặc nạp thẻ >= 50.000đ theo 5917','Phát sinh trên địa bàn Hải Phòng','Dưới 10 TB 10.000đ · 10–<20 TB 12.000đ · từ 20 TB 15.000đ'],
   tier:function(role,n){ if(n>=20) return {ok:1,t:'Từ 20 TB trở lên → 15.000 đồng/TB'}; if(n>=10) return {ok:1,t:'Từ 10 đến dưới 20 TB → 12.000 đồng/TB'}; if(n>=1) return {ok:1,t:'Dưới 10 TB → 10.000 đồng/TB'}; return {ok:0,t:'Nhập số TB PTM đủ điều kiện'}; },
   calc:'c-ddptm'
 },
@@ -1504,27 +1602,20 @@ const PROGRAMS = [
   id:'dd-goi', tab:'dd', sub:'goi', icon:'box',
   title:'Bán gói cước mục tiêu',
   headline:'BÁN GÓI MỤC TIÊU – BỔ SUNG 5% DOANH THU BÁN GÓI TRỌNG ĐIỂM',
-  types:['canhan','doanhthu'], roles:['NVKD','LDTL','CTV','DUQ','VNPOST'], services:['goicuoc','didong'],
-  time:'01/11/2026 – 31/12/2026',
-  who:'NVKD, LĐTL, CTV, ĐUQ/VNPost',
-  visual: function(){
-    const P = [
-      ['YOLO125Z','125.000','375.000',['11GB/ngày trong zone tỉnh','2GB/ngày ngoài zone','Truy cập MyTV Mobile gói miễn phí (Không bao gồm chùm kênh VTV2 - VTV9) + VTV Cab'],'lấy KIT từ Viễn thông'],
-      ['D159V','159.000','477.000',['6GB/ngày','200p gọi ngoại mạng','1.500p nội mạng (các cuộc gọi dưới 30p)','200 sms nội mạng','MyTV OTT chuẩn'],'']
-    ];
-    return '<div class="bignum" style="margin-bottom:16px"><div class="v">+5%<small> doanh thu bán gói trọng điểm</small></div><div class="d"><b>Điều kiện</b>Thuê bao di động <b style="display:inline">trả trước/trả sau phát triển mới</b> mua các gói cước mục tiêu <b style="display:inline">chu kỳ 1/3 tháng</b>.</div></div>'+
-      '<div class="pkgs two">'+P.map(p=>'<div class="pkg"><div class="pt"><b>'+p[0]+'</b></div><div class="pp"><div>Giá 1 tháng<b>'+p[1]+'đ</b></div><div>Giá 3 tháng<b>'+p[2]+'đ</b></div></div><ul>'+p[3].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="pn'+(p[4]?'':' empty')+'">Ghi chú: '+(p[4]||'—')+'</div></div>').join('')+'</div>';
-  },
+  types:['canhan','doanhthu'], roles:['NVKD','NVKT','LDTL','CTV','DUQ'], services:['goicuoc','didong'],
+  time:'01/12/2026 – 31/12/2026',
+  who:'Cá nhân / ĐUQ',
+  visual: function(){ return '<div class="bignum"><div class="v">+5%<small> doanh thu bán gói trọng điểm</small></div><div class="d"><b>Điều kiện</b>Thuê bao di động <b style="display:inline">trả trước/trả sau phát triển mới</b> mua các gói cước mục tiêu <b style="display:inline">chu kỳ 1/3 tháng</b>.</div></div>'; },
   blocks:{
-    what:'<p>Chương trình <b>“Bán gói cước mục tiêu”</b>: bổ sung khuyến khích thêm theo doanh thu bán hàng PTM khi thuê bao mua các gói cước mục tiêu.</p>',
-    who:'<p><b>NVKD, LĐTL, CTV, ĐUQ/VNPost</b> có đầy đủ thông tin trên hệ thống.</p>',
-    how:'<p>Thuê bao di động <b>trả trước/trả sau phát triển mới</b> mua các gói cước mục tiêu <b>chu kỳ 1/3 tháng</b>: YOLO125Z, D159V.</p>',
-    reach:'<p>Mỗi thuê bao PTM mua đúng gói mục tiêu (chu kỳ 1 tháng hoặc 3 tháng).</p>',
+    what:'<p>Chương trình <b>“Bán gói cước mục tiêu”</b> – cá nhân/ĐUQ: bổ sung khuyến khích thêm theo doanh thu bán hàng PTM khi thuê bao mua các gói cước mục tiêu.</p>',
+    who:'<p><b>Cá nhân / ĐUQ</b>.</p>',
+    how:'<p>Thuê bao di động <b>trả trước/trả sau phát triển mới</b> mua các gói cước mục tiêu <b>chu kỳ 1/3 tháng</b>.</p>',
+    reach:'<p>Mỗi thuê bao PTM mua gói cước mục tiêu chu kỳ 1 tháng hoặc 3 tháng.</p>',
     money:'<p><b class="money">5% doanh thu bán gói trọng điểm</b>.</p>',
-    note:'<ul><li>Thời gian: <b>đến hết 31/12/2026</b>.</li><li>Gói YOLO125Z: <b>lấy KIT từ Viễn thông</b>.</li><li>Doanh thu tính theo số liệu ghi nhận trên hệ thống.</li></ul>'+SRC
+    note:'<ul><li>Danh mục gói cước mục tiêu theo thông báo của Viễn thông Hải Phòng.</li></ul>'+SRC
   },
-  remember:['Thuê bao di động trả trước/trả sau phát triển mới','Mua đúng 1 trong 2 gói mục tiêu, chu kỳ 1 hoặc 3 tháng','Khuyến khích 5% doanh thu bán gói trọng điểm – đến hết 31/12/2026'],
-  tier:function(){ return {ok:1,t:'Bổ sung 5% doanh thu bán gói trọng điểm – dùng “Thử tính” để ước tính theo giá gói'}; },
+  remember:['Thuê bao di động trả trước/trả sau phát triển mới','Gói cước mục tiêu chu kỳ 1/3 tháng','Bổ sung 5% doanh thu bán gói trọng điểm'],
+  tier:function(){ return {ok:1,t:'Bổ sung 5% doanh thu bán gói trọng điểm'}; },
   calc:'c-ddgoi'
 },
 {
@@ -1541,7 +1632,7 @@ const PROGRAMS = [
       '<div class="mcard"><div class="mt"><span class="ic">'+ic('check')+'</span>Hiệu quả giữ hạng</div><div class="mv">200.000<small> đồng</small></div><div class="md">mỗi ĐUQ Hiệu quả giữ hạng</div></div>'+
     '</div>'; },
   blocks:{
-    what:'<p>Chương trình phân hạng kênh và thúc đẩy tăng năng suất kênh ĐUQ – phần <b>(a) khen thưởng cho các địa bàn khi có ĐUQ giữ và thăng hạng</b>.</p>',
+    what:'<p><i>Theo mục 5 – Phụ lục 1 – Công văn 2414/VNPT-HPG-NSTH-ĐHKDKTKH ngày 01/06/2026. Nguồn chi: Quỹ khen thưởng của Viễn thông Hải Phòng.</i></p><p>Chương trình phân hạng kênh và thúc đẩy tăng năng suất kênh ĐUQ – phần <b>(a) khen thưởng cho các địa bàn khi có ĐUQ giữ và thăng hạng</b>.</p>',
     who:'<p><b>17 VNPT khu vực</b>.</p>',
     how:'<p>Có ĐUQ trên địa bàn <b>thăng hạng</b> (lên Key-Shop, lên Hiệu quả mới) hoặc <b>giữ hạng</b> (Key-Shop, Hiệu quả).</p>',
     reach:'<p>Tính theo <b>mỗi ĐUQ</b> thăng hạng / giữ hạng.</p>',
@@ -1578,7 +1669,7 @@ const PROGRAMS = [
       '<tr><td>4</td><td>Giải Khuyến khích</td><td class="r">11</td><td class="r"><b class="money">5.000.000</b></td><td class="r">110.000.000</td></tr>'+
     '</tbody><tfoot><tr><td></td><td>Tổng</td><td class="r">17</td><td class="r">140.000.000</td><td class="r">280.000.000</td></tr></tfoot></table></div>'; },
   blocks:{
-    what:'<p>Phần <b>(b) thi đua phân hạng kênh ĐUQ hoàn thành độ phủ kênh</b>.</p>',
+    what:'<p><i>Theo mục 5 – Phụ lục 1 – Công văn 2414/VNPT-HPG-NSTH-ĐHKDKTKH ngày 01/06/2026. Nguồn chi: Quỹ khen thưởng của Viễn thông Hải Phòng.</i></p><p>Phần <b>(b) thi đua phân hạng kênh ĐUQ hoàn thành độ phủ kênh</b>.</p>',
     who:'<p><b>17 VNPT khu vực</b>.</p>',
     how:'<p>Tính điểm theo phân hạng ĐUQ <b>Key-Shop, Hiệu quả &amp; Tiềm năng</b> được giao theo <b>CV1300/VNPT HPG-ĐHKD</b>.</p>',
     reach:'<p>Điểm hoàn thành = 40 × Tỷ lệ hoàn thành Key-Shop + 40 × Tỷ lệ hoàn thành Hiệu quả + 20 × Tỷ lệ hoàn thành Tiềm năng. Xếp hạng theo thứ tự ưu tiên.</p>',
@@ -1591,32 +1682,67 @@ const PROGRAMS = [
 {
   id:'dd-ctv', tab:'dd', sub:'ctv', icon:'users',
   title:'Thi đua hoàn thành chỉ tiêu CTV liên kết PSSL',
-  headline:'2 TIÊU CHÍ – 100 ĐIỂM – KHUYẾN KHÍCH THEO THÁNG',
+  headline:'2 TIÊU CHÍ – 100 ĐIỂM – KHUYẾN KHÍCH THEO THÁNG (T9 – T12/2026)',
   types:['tapthe','xephang'], roles:['DONVI'], services:['ctv'],
-  time:'01/11/2026 – 31/12/2026 (xét theo từng tháng)',
+  time:'01/06/2026 – 31/12/2026 (khuyến khích theo tháng T9 – T12/2026)',
   who:'17 VNPT khu vực',
   visual: function(){ return '<div class="grid2">'+
       '<div class="mcard"><div class="mt"><span class="ic">'+ic('users')+'</span>TC1 · Số lượng CTV LK PSSL</div><div class="mv">50<small> điểm tối đa</small></div><div class="md">Cách tính: 50 điểm × Tỷ lệ HTKH</div></div>'+
       '<div class="mcard"><div class="mt"><span class="ic">'+ic('sim')+'</span>TC2 · Đơn hàng SIM SỐ thành công qua CTV LK</div><div class="mv">50<small> điểm tối đa</small></div><div class="md">Cách tính: 50 điểm × Tỷ lệ HTKH</div></div>'+
     '</div>'+
-    '<div class="formula" style="margin:14px 0"><span class="fr">TỔNG ĐIỂM</span><span class="op">=</span><div class="ft a"><b>TC1</b><span>tối đa 50</span></div><span class="op">+</span><div class="ft b"><b>TC2</b><span>tối đa 50</span></div><span class="op">=</span><div class="ft c" style="background:linear-gradient(135deg,var(--orange),#f7a24a)"><b>100</b><span>điểm</span></div></div>'+
-    '<div class="levels">'+
+    '<div class="levels" style="margin-top:14px">'+
       '<div class="lvl top"><div class="lt">MỨC 1 · 1 đơn vị</div><div class="lp">≥ 90<small> điểm</small></div><div class="lm">5.000.000đ</div><div class="lc">/đơn vị · tổng 5.000.000đ</div></div>'+
       '<div class="lvl"><div class="lt">MỨC 2 · 3 đơn vị</div><div class="lp">≥ 75<small> điểm</small></div><div class="lm">3.000.000đ</div><div class="lc">/đơn vị · tổng 9.000.000đ</div></div>'+
       '<div class="lvl"><div class="lt">MỨC 3 · 5 đơn vị</div><div class="lp">≥ 65<small> điểm</small></div><div class="lm">1.000.000đ</div><div class="lc">/đơn vị · tổng 5.000.000đ</div></div>'+
     '</div>'+
     '<p class="muted" style="font-size:13px;margin:10px 0 0">Tổng mỗi tháng: 9 đơn vị – 19.000.000đ · Tổng 4 tháng: 36 lượt – 76.000.000đ.</p>'; },
   blocks:{
-    what:'<p>Chương trình <b>thi đua hoàn thành chỉ tiêu CTV liên kết PSSL</b>.</p>',
+    what:'<p>Chương trình <b>thi đua hoàn thành chỉ tiêu CTV liên kết PSSL</b>. Nguồn chi: Quỹ khen thưởng của Viễn thông Hải Phòng.</p>',
     who:'<p><b>17 VNPT khu vực</b>.</p>',
-    how:'<ul><li>TC1: Số lượng CTV LK PSSL – tối đa <b>50 điểm</b> (50 × Tỷ lệ HTKH).</li><li>TC2: Đơn hàng SIM SỐ thành công qua CTV LK – tối đa <b>50 điểm</b> (50 × Tỷ lệ HTKH).</li></ul>',
-    reach:'<ul><li>Mức 1: tổng điểm tối thiểu <b>90</b>.</li><li>Mức 2: tối thiểu <b>75</b>.</li><li>Mức 3: tối thiểu <b>65</b>.</li></ul>',
-    money:'<ul><li>Mức 1 (1 đơn vị): <b class="money">5.000.000 VNĐ/đơn vị</b></li><li>Mức 2 (3 đơn vị): <b class="money">3.000.000 VNĐ/đơn vị</b></li><li>Mức 3 (5 đơn vị): <b class="money">1.000.000 VNĐ/đơn vị</b></li></ul>',
-    note:'<ul><li>Khuyến khích <b>theo từng tháng</b>: đến hết tháng 12/2026.</li><li>Khuyến khích đơn vị <b>theo xếp hạng tổng điểm</b> các tiêu chí từ cao tới thấp.</li></ul>'+SRC
+    how:'<table class="tbl"><thead><tr><th>TT</th><th>Tên tiêu chí</th><th class="r">Điểm tối đa</th><th>Cách tính điểm</th></tr></thead><tbody>'+
+      '<tr><td>TC1</td><td>Số lượng CTV LK PSSL</td><td class="r">50</td><td>50 điểm × Tỷ lệ HTKH</td></tr>'+
+      '<tr><td>TC2</td><td>Đơn hàng SIM SỐ thành công qua CTV LK</td><td class="r">50</td><td>50 điểm × Tỷ lệ HTKH</td></tr>'+
+      '<tr><td></td><td><b>Tổng điểm</b></td><td class="r"><b>100</b></td><td></td></tr></tbody></table>',
+    reach:'<ul><li>Mức 1: tổng điểm tối thiểu <b>90</b>.</li><li>Mức 2: tối thiểu <b>75</b>.</li><li>Mức 3: tối thiểu <b>65</b>.</li></ul>'+
+      '<p style="margin-top:10px"><b>Kế hoạch giao CTV liên kết</b> (CTV LK PSSL / Đơn hàng SIM SỐ qua CTV LK):</p>'+
+      '<table class="tbl"><thead><tr><th>VNPT khu vực</th><th class="r">CTV LK PSSL</th><th class="r">Đơn hàng SIM SỐ</th></tr></thead><tbody>'+
+      [['Cẩm Bình',60,120],['Chí Linh',54,108],['Gia Thanh',48,96],['Hải Dương',60,120],['Kim Môn',48,96],['Nam Thanh',72,144],['Tứ Ninh',72,144],['Lê Chân',72,144],['An Dương',84,168],['Kiến An',54,108],['Ngô Quyền',84,168],['Tiên Lãng',24,48],['Kiến Thụy',36,72],['Vĩnh Bảo',42,84],['Thủy Nguyên',54,108],['Bạch Đằng',66,132],['Đồ Sơn',42,84]].map(r=>'<tr><td>VNPT '+r[0]+'</td><td class="r">'+r[1]+'</td><td class="r">'+r[2]+'</td></tr>').join('')+
+      '</tbody><tfoot><tr><td>Tổng</td><td class="r">972</td><td class="r">1.944</td></tr></tfoot></table>',
+    money:'<ul><li>Mức 1 (1 đơn vị): <b class="money">5.000.000 VNĐ/đơn vị</b></li><li>Mức 2 (3 đơn vị): <b class="money">3.000.000 VNĐ/đơn vị</b></li><li>Mức 3 (5 đơn vị): <b class="money">1.000.000 VNĐ/đơn vị</b></li></ul><p>Tổng mỗi tháng 9 đơn vị – 19.000.000đ; 4 tháng: 36 lượt – 76.000.000đ.</p>',
+    note:'<ul><li>Thời gian triển khai: <b>từ 01/06/2026 đến hết 31/12/2026</b>.</li><li>Khuyến khích <b>theo từng tháng</b>: từ tháng 9/2026 đến hết tháng 12/2026.</li><li>Khuyến khích đơn vị <b>theo xếp hạng tổng điểm</b> các tiêu chí từ cao tới thấp.</li></ul>'+SRC
   },
-  remember:['Tổng điểm = TC1 (tối đa 50) + TC2 (tối đa 50)','Ngưỡng tối thiểu: 90 / 75 / 65 điểm','Xếp hạng theo tháng, số đơn vị mỗi mức có giới hạn'],
+  remember:['Tổng điểm = TC1 (tối đa 50) + TC2 (tối đa 50)','Ngưỡng tối thiểu: 90 / 75 / 65 điểm – xếp hạng theo tháng','Kế hoạch giao toàn tỉnh: 972 CTV LK PSSL · 1.944 đơn hàng SIM SỐ'],
   calc:'c-ctv'
 },
+{
+  id:'dd-vuot', tab:'dd', sub:'vuot', icon:'trophy',
+  title:'Khen thưởng bổ sung vượt mức cơ bản',
+  headline:'VƯỢT MỨC CƠ BẢN – THÊM 15% (GÓI 6T–<12T) / 25% (GÓI TỪ 12T) GIÁ GÓI',
+  types:['tapthe','doanhthu'], roles:['DONVI'], services:['didong','goicuoc'],
+  time:'TB PTM 01/09/2026 – 31/12/2026 (4 tháng cuối năm)',
+  who:'Các địa bàn (VNPT khu vực)',
+  visual: function(){ return '<div class="grid2">'+
+      '<div class="mcard"><div class="mt"><span class="ic">'+ic('box')+'</span>Gói 6T đến &lt; 12T</div><div class="mv">+15%<small> giá gói</small></div><div class="md">Chỉ tính phần vượt mức cơ bản.</div></div>'+
+      '<div class="mcard hl"><div class="mt"><span class="ic">'+ic('medal')+'</span>Gói từ 12T trở lên</div><div class="mv">+25%<small> giá gói</small></div><div class="md">Chỉ tính phần vượt mức cơ bản.</div></div>'+
+    '</div>'+
+    '<div class="vflow" style="margin-top:14px">'+
+      '<div class="vnode n0"><div class="vl">Mức cơ bản</div><div class="vv" style="font-size:17px">Hoàn thành KH</div><div class="vd">DTBH PTM di động 4 tháng cuối năm</div></div><div class="varrow">'+ic('arrow')+'</div>'+
+      '<div class="vnode n0"><div class="vl">Ngưỡng nâng cao</div><div class="vv" style="font-size:17px">+15% / +25%</div><div class="vd">trên phần chênh lệch nâng cao – cơ bản</div></div><div class="varrow">'+ic('arrow')+'</div>'+
+      '<div class="vnode n1"><div class="vl">Ngưỡng kỳ vọng</div><div class="vv" style="font-size:17px">+15% / +25%</div><div class="vd">+ khen thưởng đơn vị 10.000.000đ</div></div>'+
+    '</div>'; },
+  blocks:{
+    what:'<p>Bổ sung hoa hồng cho <b>phần vượt mức cơ bản</b> với các thuê bao đăng ký <b>gói 6T/12T</b> và đủ điều kiện.</p>',
+    who:'<p><b>Các địa bàn</b> đạt đồng thời các điều kiện của chương trình.</p>',
+    how:'<ul><li>Đơn vị <b>hoàn thành vượt mục tiêu kế hoạch DTBH phát triển mới thuê bao di động mức cơ bản 4 tháng cuối năm</b>.</li><li>Thuê bao phát triển mới từ <b>01/9/2026 đến 31/12/2026</b>, mua gói và kích hoạt gói cước có chu kỳ <b>từ 06 tháng trở lên</b> ngay trong tháng phát triển mới.</li><li>Thuê bao đạt mức <b>ARPU (trước thuế) bình quân tháng từ 100.000 đồng</b> trở lên (ARPU = Doanh thu bán hàng nguyên gói / số tháng sử dụng của gói).</li><li>Doanh thu bán hàng thuê bao PTM xác định theo giá gói bán cho thuê bao PTM đăng ký ngay trong tháng kích hoạt.</li></ul>',
+    reach:'<ul><li>Hoàn thành KH mức cơ bản và DT trong <b>ngưỡng nâng cao</b>.</li><li>Hoàn thành KH mức cơ bản và DT trong <b>ngưỡng kỳ vọng</b>.</li></ul>',
+    money:'<table class="tbl"><thead><tr><th>Tiêu chí</th><th>Mức chi trả (chỉ tính phần vượt mức cơ bản)</th></tr></thead><tbody>'+
+      '<tr><td>Hoàn thành KH mức cơ bản và DT trong ngưỡng nâng cao</td><td>Phần chênh lệch của mức nâng cao và mức cơ bản:<br>– Gói 6T đến &lt; 12T: thêm <b class="money">15% giá gói</b><br>– Gói từ 12T trở lên: thêm <b class="money">25% giá gói</b></td></tr>'+
+      '<tr><td>Hoàn thành KH mức cơ bản và DT trong ngưỡng kỳ vọng</td><td>Phần chênh lệch của mức kỳ vọng và mức cơ bản:<br>– Gói 6T đến &lt; 12T: thêm <b class="money">15% giá gói</b><br>– Gói từ 12T trở lên: thêm <b class="money">25% giá gói</b><br>– Khen thưởng đơn vị: <b class="money">10.000.000 đồng</b></td></tr></tbody></table>',
+    note:'<ul><li><b>Mức tối đa</b> mỗi đơn vị được chi trả = (Doanh thu mốc kỳ vọng − Doanh thu mức cơ bản) × 25%.</li><li>Chỉ tính <b>phần vượt mức cơ bản</b>.</li></ul>'+SRC
+  },
+  remember:['Đơn vị vượt KH DTBH PTM di động mức cơ bản 4 tháng cuối năm','TB PTM 01/9–31/12/2026, gói chu kỳ ≥ 6 tháng kích hoạt ngay tháng PTM, ARPU ≥ 100.000đ/tháng','Gói 6T–<12T +15% · gói ≥ 12T +25% giá gói; đạt ngưỡng kỳ vọng thêm 10.000.000đ/đơn vị']
+},
+
 
 /* ======================= SỐ DOANH NGHIỆP ======================= */
 {
@@ -1846,7 +1972,7 @@ function programCard(p){
     '<div class="ph"><div class="pic">'+ic(p.icon)+'</div><div style="flex:1;min-width:0"><div class="types">'+typeBadges(p)+'</div><h3>'+p.title+'</h3><div class="hl">'+p.headline+'</div></div>'+
       '<span class="match-flag'+(p.rolesUnspecified?' partial':'')+'">'+ic('check')+(p.rolesUnspecified?'Có thể liên quan':'Phù hợp với bạn')+'</span></div>'+
     '<div class="pmeta"><span class="chip">'+ic('calendar')+p.time+'</span>'+(p.target?'<span class="chip o">'+ic('target')+p.target+'</span>':'')+'<span class="chip w">'+ic('users')+p.who+'</span>'+
-      (p.calc?'<button class="btn btn-ghost btn-sm" data-calc="'+p.calc+'">'+ic('calc')+'Thử tính</button>':'')+'</div>'+
+      ((p.calc && (!window.MTC || window.MTC.has(p.calc)))?'<button class="btn btn-ghost btn-sm" data-calc="'+p.calc+'">'+ic('calc')+'Thử tính</button>':'')+'</div>'+
     '<div class="pvis">'+p.visual()+'</div>'+
     '<div class="six">'+blocks.map(x=>'<div class="b '+x[3]+'"><h5><span class="n">'+x[0]+'</span>'+x[1]+'</h5>'+x[2]+'</div>').join('')+'</div>'+
     '<div class="remember"><div class="rt">'+ic('sparkle')+'NHỚ 3 ĐIỀU</div>'+p.remember.map((r,i)=>'<div class="ri"><span class="n">'+'①②③'[i]+'</span><span>'+r+'</span></div>').join('')+'</div>'+
@@ -1920,11 +2046,11 @@ const QUICK = [
 const TIMELINE = [
   ['Băng rộng – Thi đua cá nhân (Fiber · Mesh/Camera · Thi công)', 12,12,''],
   ['Băng rộng – VTCI · Gói cước trọng điểm · Gói chu kỳ dài', 11,12,''],
-  ['Di động – Tăng tốc PTM', 11,12,''],
-  ['Di động – Bán gói cước mục tiêu', 11,12,'q'],
+  ['Di động – Đơn giá lương · Kênh nội bộ & ĐUQ · Tăng tốc PTM · Gói mục tiêu', 12,12,''],
+  ['Di động – Vượt mức cơ bản (TB PTM 01/9 – 31/12)', 9,12,'q'],
   ['ĐUQ – Thăng/giữ hạng (kỳ Quý II, III, IV)', 9,12,'o'],
   ['ĐUQ – Thi đua độ phủ (kỳ Quý III, IV)', 9,12,'o'],
-  ['CTV liên kết PSSL', 11,12,'q'],
+  ['CTV liên kết PSSL (khuyến khích T9 – T12)', 9,12,'q'],
   ['Số doanh nghiệp – 17 KV, HKD/eContract/Loa, TLS/INTT, Y tế số, Giáo dục số, TTKDGP', 11,12,'']
 ];
 function renderHome(){
@@ -1943,7 +2069,7 @@ function renderHome(){
 
   h+='<div class="sec-title">'+ic('layers')+'Chọn mảng dịch vụ</div><div class="groups">'+
      grp('br','wifi','BĂNG RỘNG',[['Cá nhân','canhan'],['VTCI','vtci'],['Gói trọng điểm','trongdiem'],['Chu kỳ dài','chukydai']],'Thi đua cá nhân · VTCI · Gói trọng điểm · Gói chu kỳ dài')+
-     grp('dd','phone','DI ĐỘNG',[['PTM','ptm'],['Gói cước mục tiêu','goi'],['ĐUQ','duq'],['CTV','ctv']],'Bứt phá thuê bao mới · Bán gói · Phân hạng kênh')+
+     grp('dd','phone','DI ĐỘNG',[['Đơn giá lương','luong'],['Kênh nội bộ & ĐUQ','kenh'],['PTM','ptm'],['Gói mục tiêu','goi'],['ĐUQ','duq'],['CTV','ctv'],['Vượt mức','vuot']],'Đơn giá lương · Bán gói · Bứt phá TB mới · Phân hạng kênh · Vượt mức cơ bản')+
      grp('cntt','cpu','SỐ DOANH NGHIỆP',[['17 VNPT KV','dvs'],['Dự thầu TTKDGP','ttkd'],['HKD','hkd'],['eContract','hkd'],['Loa thanh toán','hkd'],['TLS/INTT','tls'],['Y tế số','ytegd'],['Giáo dục số','ytegd']],'Dịch vụ số · Y tế số · Giáo dục số · Dự án')+
      '</div>'+
      '';   /* T12/2026: đã dừng 2 chương trình khuyến mại BR & DĐ tháng 11 – bỏ banner */
@@ -1998,7 +2124,7 @@ function renderAssist(role, svc){
     }
     return '<div class="ares"><div class="ah"><span class="lab">BẠN ĐƯỢC HƯỞNG CƠ CHẾ NÀY'+''+'</span>'+ic(p.icon)+'<b>'+p.title+'</b></div>'+
       '<div class="ab"><div><h5>ĐIỀU KIỆN</h5>'+p.blocks.how+'</div><div><h5>MỨC KHUYẾN KHÍCH</h5>'+p.blocks.money+'</div><div><h5>LƯU Ý GHI NHẬN</h5>'+p.blocks.note+'</div></div>'+
-      tier+'<div class="af"><button class="btn btn-primary btn-sm" data-goto-p="'+p.id+'">'+ic('arrow')+'Xem chi tiết</button>'+(p.calc?'<button class="btn btn-ghost btn-sm" data-calc="'+p.calc+'">'+ic('calc')+'Thử tính</button>':'')+'<span class="chip">'+ic('calendar')+p.time+'</span></div></div>';
+      tier+'<div class="af"><button class="btn btn-primary btn-sm" data-goto-p="'+p.id+'">'+ic('arrow')+'Xem chi tiết</button>'+((p.calc && (!window.MTC || window.MTC.has(p.calc)))?'<button class="btn btn-ghost btn-sm" data-calc="'+p.calc+'">'+ic('calc')+'Thử tính</button>':'')+'<span class="chip">'+ic('calendar')+p.time+'</span></div></div>';
   }).join('');
 }
 
@@ -2156,15 +2282,37 @@ const CALCS = {
       const t=PMAP['dd-ptm'].tier('',v.n);
       return res(v.n*rate,'Đơn giá '+fmt(rate)+'/TB',[stepLi(true,esc(t.t)),stepLi(null,fmtN(v.n)+' TB × '+fmt(rate)+' = <b>'+fmt(v.n*rate)+'</b>')],'Đơn giá áp dụng theo nấc số lượng TB PTM đủ điều kiện trong bảng của chương trình. Người hưởng phải có đầy đủ thông tin trên hệ thống.',true);
     }},
-  'c-ddgoi':{g:'Di động', l:'Bán gói cước mục tiêu (5% doanh thu)', prog:'dd-goi', pkg:true,
-    fields:[],
+  'c-ddgoi':{g:'Di động', l:'Bán gói cước mục tiêu (5% doanh thu)', prog:'dd-goi',
+    fields:[F('rev','Doanh thu bán gói cước mục tiêu cho TB PTM (đồng)','money','Gói mục tiêu chu kỳ 1/3 tháng')],
     run:v=>{
-      let rev=0; const s=[];
-      PKG.forEach(p=>{ [['m1',p[1],'1 tháng'],['m3',p[2],'3 tháng']].forEach(c=>{ const q=v[p[0]+'_'+c[0]]; if(q>0){ rev+=q*c[1]; s.push(stepLi(null,p[0]+' ('+c[2]+'): '+fmtN(q)+' × '+fmt(c[1])+' = '+fmt(q*c[1]))); } }); });
-      if(!rev) return res(null,'Nhập số lượng gói bán cho thuê bao PTM',[],'');
-      s.push(stepLi(null,'Doanh thu bán gói (theo giá gói): <b>'+fmt(rev)+'</b>'));
-      s.push(stepLi(true,'5% × '+fmt(rev)+' = <b>'+fmt(rev*0.05)+'</b>'));
-      return res(rev*0.05,'5% doanh thu bán gói trọng điểm',s,'Minh họa theo giá gói trong chương trình; doanh thu tính khuyến khích theo số liệu ghi nhận trên hệ thống. Áp dụng đến hết 31/12/2026.',true);
+      if(isNaN(v.rev)||v.rev<=0) return res(null,'Nhập doanh thu bán gói cước mục tiêu',[],'');
+      return res(v.rev*0.05,'5% doanh thu bán gói trọng điểm',[stepLi(true,'5% × '+fmt(v.rev)+' = <b>'+fmt(v.rev*0.05)+'</b>')],'Doanh thu tính khuyến khích theo số liệu ghi nhận trên hệ thống.',true);
+    }},
+  'c-ddluong':{g:'Di động', l:'Đơn giá tiền lương PTM & bán gói trên TB PTM', prog:'dd-luong',
+    fields:[F('a','Số TB phát triển mới đủ điều kiện','int','20.000đ/TB'),F('b','Số TB MNP đủ điều kiện','int','50.000đ/TB'),F('c','Số TB HSSV/công nhân đủ điều kiện','int','20.000đ/TB'),F('m','Doanh thu bán gói tháng trên TB PTM (đồng)','money','28% giá gói'),F('k','Doanh thu bán gói chu kỳ dài trên TB PTM (đồng)','money','34% nếu tổng < 10 triệu · 40% nếu ≥ 10 triệu')],
+    run:v=>{
+      let t=0; const s=[];
+      [['a','TB phát triển mới',20000],['b','TB MNP',50000],['c','TB HSSV/công nhân',20000]].forEach(x=>{ const q=v[x[0]]; if(q>0){ t+=q*x[2]; s.push(stepLi(null,x[1]+': '+fmtN(q)+' × '+fmt(x[2])+' = <b>'+fmt(q*x[2])+'</b>')); } });
+      if(v.m>0){ t+=v.m*0.28; s.push(stepLi(null,'Gói tháng: 28% × '+fmt(v.m)+' = <b>'+fmt(v.m*0.28)+'</b>')); }
+      if(v.k>0){ const r=v.k>=10000000?0.40:0.34; t+=v.k*r; s.push(stepLi(true,'Gói chu kỳ dài (tổng '+(r===0.40?'≥':'<')+' 10 triệu): '+(r*100)+'% × '+fmt(v.k)+' = <b>'+fmt(v.k*r)+'</b>')); }
+      if(!s.length) return res(null,'Nhập số thuê bao / doanh thu bán gói',[],'');
+      return res(t,'Tiền lương/thù lao + khuyến khích',s,'Bán gói: user kích hoạt SIM trùng user bán gói, bán qua cross cell/One App, trong tháng kích hoạt.',true);
+    }},
+  'c-ddnoibo':{g:'Di động', l:'Kênh nội bộ – khen thưởng theo tổng DT bán gói', prog:'dd-noibo',
+    fields:[F('rev','Tổng doanh thu bán gói/điểm của cá nhân (đồng)','money')],
+    run:v=>{
+      if(isNaN(v.rev)||v.rev<=0) return res(null,'Nhập tổng doanh thu bán gói',[],'');
+      const r=v.rev>=60e6?0.10:v.rev>=30e6?0.07:v.rev>=20e6?0.05:v.rev>=5e6?0.03:0;
+      if(!r) return res(0,'Dưới 5 triệu đồng – chưa đạt mức khen thưởng',[stepLi(false,'Tổng DT '+fmt(v.rev)+' < 5.000.000đ')],'',false);
+      return res(v.rev*r,'Đơn giá khen thưởng '+(r*100)+'%',[stepLi(true,(r*100)+'% × '+fmt(v.rev)+' = <b>'+fmt(v.rev*r)+'</b>')],'',true);
+    }},
+  'c-ddduq':{g:'Di động', l:'Kênh ĐUQ – thù lao theo tổng DT bán gói', prog:'dd-duq-thulao',
+    fields:[F('rev','Tổng doanh thu bán gói/điểm của ĐUQ (đồng)','money')],
+    run:v=>{
+      if(isNaN(v.rev)||v.rev<=0) return res(null,'Nhập tổng doanh thu bán gói',[],'');
+      const r=v.rev>=60e6?0.22:v.rev>=30e6?0.20:v.rev>=20e6?0.19:v.rev>=10e6?0.18:v.rev>=1e6?0.17:0;
+      if(!r) return res(0,'Dưới 1 triệu đồng – chưa đạt mức thù lao bổ sung',[stepLi(false,'Tổng DT '+fmt(v.rev)+' < 1.000.000đ')],'',false);
+      return res(v.rev*r,'Đơn giá khuyến khích '+(r*100)+'%',[stepLi(true,(r*100)+'% × '+fmt(v.rev)+' = <b>'+fmt(v.rev*r)+'</b>')],'',true);
     }},
   'c-duqhang':{g:'Di động', l:'ĐUQ thăng hạng / giữ hạng (địa bàn)', prog:'dd-duq-hang',
     fields:[F('a','Số ĐUQ thăng lên Key-Shop','int','2.000.000 đồng/ĐUQ'),F('b','Số ĐUQ thăng lên Hiệu quả mới','int','500.000 đồng/ĐUQ'),F('c','Số ĐUQ Key-Shop giữ hạng','int','500.000 đồng/ĐUQ'),F('d','Số ĐUQ Hiệu quả giữ hạng','int','200.000 đồng/ĐUQ')],
