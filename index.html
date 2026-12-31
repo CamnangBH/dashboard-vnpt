@@ -239,6 +239,8 @@ main.wrap{max-width:1160px;margin:0 auto;padding:30px clamp(16px,4vw,40px) 48px}
 .c5::before{background:linear-gradient(90deg,var(--orange),var(--vnpt))}
 .c6 .card-icon{background:linear-gradient(135deg,#0E8A5F,#00AEEF)}
 .c6::before{background:linear-gradient(90deg,#0E8A5F,var(--cyan))}
+.c7 .card-icon{background:linear-gradient(135deg,#D7261E,#F7941D)}
+.c7::before{background:linear-gradient(90deg,#D7261E,#F7941D)}
 .grid > .card:last-child:nth-child(odd){grid-column:1/-1}   /* mục lẻ cuối cùng trải hết hàng */
 .c2::before{background:linear-gradient(90deg,var(--orange),var(--amber))}
 
@@ -435,11 +437,12 @@ const ACCOUNTS = Object.freeze({
    Bản công khai gốc: https://camnangbh.github.io/<thư mục>/ */
 const APPS = Object.freeze([
   { id: 'coche', no: 1, name: 'Cơ chế - Chính sách', url: 'Coche-Tinhluong/index.html', desc: 'Tra cứu nội dung cơ chế, chính sách.', icon: 'doc', notice: 'Áp dụng trong Tháng 01/2027' },
+  { id: 'thidua', no: 7, name: 'Thi đua Tháng 01/2027', url: 'Thidua/index.html', desc: 'Năm mới tiên phong - Đồng lòng quyết thắng: tóm tắt tiêu chí, giải thưởng, kế hoạch giao.', icon: 'growth', notice: 'Áp dụng 01/01 – 31/01/2027' },
   { id: '90nd',  no: 2, name: '90 Ngày đêm',         url: '90Ngaydem/index.html',       desc: 'Theo dõi chương trình 90 Ngày đêm.', icon: 'target', asOf: 'ngày 23/12/2026' },
   { id: 'bhtl',  no: 3, name: 'Bán hàng tổng lực',   url: 'Banhangtongluc/index.html',  desc: 'Theo dõi chương trình Bán hàng tổng lực.', icon: 'growth', asOf: 'ngày 24/11/2026', hidden: true },
   { id: 'dtt',   no: 4, name: 'Điểm tin tuần',       url: 'Diemtintuan/index.html',     desc: 'Xem điểm tin tổng hợp hằng tuần.', icon: 'news', asOf: 'ngày 14/11/2026', hidden: true },
-  { id: 'bcs',   no: 5, name: 'Kết quả BCS điều hành', url: 'BCS-Dieuhanh/index.html',   desc: 'Dashboard điều hành sản xuất kinh doanh VNPT Hải Phòng.', icon: 'dash', asOf: 'tháng 10/2026' },
-  { id: 'luong', no: 6, name: 'Tạm tính lương trong tháng', url: 'TamTinhLuong/index.html', desc: 'Dashboard theo dõi sản lượng và tạm tính tiền lương.', icon: 'wallet', notice: 'Số liệu lương Tháng 12/2026 dịch vụ BR-CĐ (tạm tính đến 7/12/2026)', noSso: true, tag: 'Đăng nhập bằng mã HRM' }
+  { id: 'bcs',   no: 5, name: 'Kết quả BCS điều hành', url: 'BCS-Dieuhanh/index.html',   desc: 'Dashboard điều hành sản xuất kinh doanh VNPT Hải Phòng.', icon: 'dash', asOf: 'tháng 10/2026', hidden: true },
+  { id: 'luong', no: 6, name: 'Tạm tính lương trong tháng', url: 'TamTinhLuong/index.html', desc: 'Dashboard theo dõi sản lượng và tạm tính tiền lương.', icon: 'wallet', notice: 'Số liệu lương Tháng 12/2026 dịch vụ BR-CĐ (tạm tính đến 7/12/2026)', noSso: true, tag: 'Đăng nhập bằng mã HRM', hidden: true }
 ]);
 
 /* ---- Hợp đồng SSO dùng chung với 4 ứng dụng con (KHÔNG đổi một phía) ----
