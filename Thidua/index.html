@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thi đua Tháng 01/2027 – Năm mới tiên phong, Đồng lòng quyết thắng – VNPT Hải Phòng</title>
+<script id="vnpt-sso">
+/* ===== VNPT HPG – SSO dùng chung với Cổng điều hành =====
+   Chỉ tài khoản trong SSO_USERS được vào bằng phiên của Cổng; các tài khoản khác đăng nhập riêng tại ứng dụng.
+   Phiên do Cổng tạo: sessionStorage['vnpt_hpg_sso'] = {v:1,u,role,h,k,iat,last} (không chứa mật khẩu).
+   PORTAL_URL: đường dẫn tới trang chính; mặc định Cổng nằm ở thư mục cha. */
+window.VNPT_SSO = window.VNPT_SSO || (function(){
+  var KEY='vnpt_hpg_sso', IDLE_MIN=30, MAX_HOURS=8;   // phải giống CONFIG của Cổng
+  var PORTAL_URL='../index.html';
+  var APP_ID='thidua';
+  var SSO_USERS={'vnpt.hpg':'06d45f47017a0deb599accdea49f5e56708b5e9809d9f93b47b9bdabefab099a'};   // tài khoản SSO -> SHA-256("tài_khoản:mật_khẩu")
+  function has(u){ return Object.prototype.hasOwnProperty.call(SSO_USERS,u); }
+  function raw(){ try{ return JSON.parse(sessionStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+  function read(){
+    var s=raw(), hx=/^[0-9a-f]{64}$/;
+    if(!s||s.v!==1||typeof s.u!=='string'||!has(s.u)||SSO_USERS[s.u]!==s.h||!hx.test(s.k||'')) return null;
+    var t=Date.now(); if(t-s.iat>MAX_HOURS*3600e3||t-s.last>IDLE_MIN*60e3) return {expired:true};
+    return s;
+  }
+  function touch(){ var s=raw(); if(s&&s.v===1){ s.last=Date.now(); try{ sessionStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} } }
+  function toPortal(reason){
+    location.replace(PORTAL_URL+(PORTAL_URL.indexOf('?')<0?'?':'&')+'app='+encodeURIComponent(APP_ID)+(reason?'&reason='+encodeURIComponent(reason):''));
+  }
+  /* Trả về: phiên SSO hợp lệ | null (không có SSO → dùng đăng nhập riêng của ứng dụng) | false (SSO hết hạn, đang chuyển về Cổng) */
+  function start(){
+    var s=read(); if(!s) return null;
+    if(s.expired){ try{ sessionStorage.removeItem(KEY); }catch(e){} toPortal('expired'); return false; }
+    touch(); return s;
+  }
+  function check(){ var s=read(); if(!s||s.expired){ toPortal(s?'expired':'login'); return false; } return true; }
+  /* Chỉ dùng ở chế độ SSO: gia hạn phiên khi thao tác, tự về Cổng khi hết hạn */
+  function watch(){
+    var last=0;
+    function act(){ var t=Date.now(); if(t-last>15000){ last=t; if(check()) touch(); } }
+    ['pointerdown','keydown','scroll'].forEach(function(ev){ addEventListener(ev,act,{passive:true}); });
+    setInterval(check,30000);
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) check(); });
+  }
+  function hexBytes(h){ var o=new Uint8Array(h.length/2); for(var i=0;i<o.length;i++) o[i]=parseInt(h.substr(i*2,2),16); return o; }
+  return {start:start,isSsoUser:has,touch:touch,toPortal:toPortal,watch:watch,hexBytes:hexBytes,PORTAL_URL:PORTAL_URL};
+})();
+</script>
+<style>
+:root{--b:#0068B4;--bd:#004B87;--bdd:#07325C;--bl:#E8F2FB;--o:#EE7A12;--ol:#FFF1E3;--g:#1E7F3C;--gl:#E7F6EC;--r:#C62828;--rl:#FDECEA;--ink:#10233A;--mu:#5A6B80;--ln:#D5E3F0;--bg:#F3F7FB}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.locked .login{display:flex}body.locked > :not(.login){display:none!important}
+.login{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,var(--bdd),var(--bd) 50%,var(--b))}
+.lg-box{width:100%;max-width:400px;background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:30px 28px 26px}
+.lg-box h1{margin:0;font-size:20px;font-weight:900;color:var(--bdd);line-height:1.25}.lg-sub{margin:4px 0 20px;color:var(--mu);font-size:13.5px}
+.lg-f{margin-bottom:14px}.lg-f label{display:block;font-size:12.5px;font-weight:800;color:var(--bd);text-transform:uppercase;margin-bottom:6px}
+.lg-f input{width:100%;height:46px;border:1px solid var(--ln);border-radius:12px;padding:0 14px;font-size:15px}
+.lg-btn{width:100%;height:48px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--bd),var(--b));color:#fff;font-weight:900;font-size:15px;cursor:pointer}
+.lg-err{display:none;margin-top:12px;background:var(--rl);color:#9b1c22;border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600}.lg-err.show{display:block}
+.top{position:sticky;top:0;z-index:50;background:linear-gradient(110deg,var(--bdd),var(--bd) 55%,var(--b));color:#fff;box-shadow:0 4px 18px rgba(7,50,92,.25)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.brand{flex:1;min-width:0}.brand b{display:block;font-size:15px;letter-spacing:.4px}.brand small{opacity:.85;font-size:12.5px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.nav a{white-space:nowrap;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08)}
+.nav a.on,.nav a:hover{background:#fff;color:var(--bd)}
+.hero{margin:20px 0 6px;border-radius:22px;padding:28px 28px 24px;color:#fff;background:radial-gradient(600px 300px at 90% -20%,rgba(255,209,102,.35),transparent 60%),linear-gradient(120deg,var(--bdd),var(--b));position:relative;overflow:hidden}
+.hero .k{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800;letter-spacing:.5px}
+.hero h1{margin:10px 0 6px;font-size:clamp(24px,4vw,40px);line-height:1.15;font-weight:900}
+.hero h1 em{font-style:normal;color:#FFD166}
+.hero p{margin:0;opacity:.92;max-width:760px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.fact{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 14px}
+.fact small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;opacity:.85;text-transform:uppercase}.fact b{font-size:18px}
+h2.sec{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font-size:16px;letter-spacing:.5px;color:var(--bd);text-transform:uppercase}
+h2.sec .n{width:28px;height:28px;border-radius:9px;background:var(--b);color:#fff;display:grid;place-items:center;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:18px 18px 16px;box-shadow:0 1px 2px rgba(16,35,58,.05),0 6px 18px rgba(16,35,58,.05)}
+.card h3{margin:0 0 2px;font-size:17px;color:var(--bdd)}.card .who{font-size:13px;color:var(--mu);margin-bottom:10px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:8px;padding:2px 8px;margin-right:6px;background:var(--bl);color:var(--bd)}
+.tag.o{background:var(--ol);color:#9a4a00}.tag.g{background:var(--gl);color:var(--g)}
+.crit{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.crit li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px}
+.crit .w{min-width:46px;text-align:center;font-weight:900;color:#fff;background:var(--b);border-radius:8px;padding:2px 6px;font-size:13px}
+.prize{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.prize span{flex:1;min-width:92px;text-align:center;border-radius:12px;padding:8px 6px;background:var(--ol);font-size:12.5px;font-weight:700;color:#7a3c00}
+.prize span b{display:block;font-size:16px;color:var(--o)}
+.cond{margin-top:10px;font-size:13.5px;border-left:4px solid var(--o);background:#FFF9F2;padding:8px 10px;border-radius:0 10px 10px 0}
+.note{font-size:12.5px;color:var(--mu);margin-top:8px}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff;border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.t th{background:var(--bd);color:#fff;text-align:left;font-size:12px;letter-spacing:.4px;text-transform:uppercase;padding:9px 12px}
+.t td{padding:8px 12px;border-top:1px solid #E6EEF6}.t tr:nth-child(even) td{background:#F7FAFD}.t .r{text-align:right}
+.t tr.sel td{background:#FFF4D6!important;font-weight:700}.t tfoot td{background:#EAF2FB!important;font-weight:800}
+.tw{overflow-x:auto;border-radius:14px}
+.pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.pick select{height:40px;border:1px solid var(--ln);border-radius:10px;padding:0 12px;font-size:14px;min-width:220px;background:#fff}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:flex;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;font-size:14px}
+.steps li:before{content:counter(s);width:24px;height:24px;border-radius:8px;background:var(--b);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center;flex:none}
+.coef{display:flex;gap:8px;margin-top:8px}.coef span{flex:1;text-align:center;background:var(--gl);border-radius:10px;padding:6px;font-size:12.5px;color:var(--g);font-weight:700}.coef b{display:block;font-size:16px}
+.foot{margin:30px 0 24px;font-size:12.5px;color:var(--mu);text-align:center}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}.brand small{display:none}}
+</style>
+</head>
+<body class="locked">
+<div class="login"><form class="lg-box" id="lgForm" autocomplete="off"><h1>THI ĐUA THÁNG 01/2027</h1><p class="lg-sub">“Năm mới tiên phong – Đồng lòng quyết thắng” · VNPT Hải Phòng</p>
+<div class="lg-f"><label for="lgUser">Tài khoản</label><input id="lgUser" type="text" autocomplete="username" autocapitalize="off" required></div>
+<div class="lg-f"><label for="lgPass">Mật khẩu</label><input id="lgPass" type="password" autocomplete="current-password" required></div>
+<button class="lg-btn" type="submit" id="lgBtn">ĐĂNG NHẬP</button><div class="lg-err" id="lgErr" role="alert"></div></form></div>
+
+<header class="top"><div class="wrap">
+  <div class="row"><div class="brand"><b>VNPT HẢI PHÒNG · THI ĐUA THÁNG 01/2027</b><small>Năm mới tiên phong – Đồng lòng quyết thắng</small></div>
+    <a class="tbtn" href="../index.html" id="toHome"><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Trang chủ</a>
+    <button class="tbtn" type="button" onclick="vnptLogout()">Đăng xuất</button></div>
+  <nav class="nav" id="nav"><a href="#tq">Tổng quan</a><a href="#db">17 Địa bàn</a><a href="#kv">17 VNPT KV</a><a href="#tt">Trung tâm · Văn phòng</a><a href="#kh">Kế hoạch giao</a><a href="#nt">Nguyên tắc · Thực hiện</a></nav>
+</div></header>
+
+<main class="wrap">
+<section id="tq" class="hero"><span class="k">PHONG TRÀO THI ĐUA THÁNG 01/2027</span>
+  <h1>“Năm mới tiên phong –<br><em>Đồng lòng quyết thắng</em>”</h1>
+  <p>Tạo khí thế thi đua ngay tháng đầu năm, phấn đấu hoàn thành kế hoạch SXKD 2027 Tập đoàn giao, đảm bảo quỹ lương tập thể và cải thiện thu nhập người lao động.</p>
+  <div class="facts"><div class="fact"><small>Thời gian</small><b>01/01 – 31/01/2027</b></div><div class="fact"><small>Đối tượng</small><b>17 ĐB · TTKDGP · TTCSKH · TTHT</b></div><div class="fact"><small>Tổng giải thưởng</small><b>đến 290 triệu đồng</b></div><div class="fact"><small>Nguồn thưởng</small><b>Quỹ khen thưởng VTHP</b></div></div>
+</section>
+
+<h2 class="sec"><span class="n">1</span>Nhìn nhanh 8 giải</h2>
+<div class="tw"><table class="t"><thead><tr><th>Giải</th><th>Xét cho</th><th>Thi đua về</th><th class="r">Thưởng tối đa</th></tr></thead><tbody>
+<tr><td><b>BRCĐ</b></td><td>17 địa bàn cấp 2</td><td>PTM Fiber, tăng trưởng, gia hạn trả trước</td><td class="r">50 triệu (6 giải)</td></tr>
+<tr><td><b>MyTV/Mesh/Cam</b></td><td>17 địa bàn cấp 2</td><td>PTM MyTV/Mesh/Cam, tăng trưởng</td><td class="r">50 triệu (6 giải)</td></tr>
+<tr><td><b>Di động</b></td><td>17 VNPT khu vực</td><td>Doanh thu bán hàng PTM di động</td><td class="r">50 triệu (6 giải)</td></tr>
+<tr><td><b>Số doanh nghiệp</b></td><td>17 VNPT khu vực</td><td>Doanh thu dịch vụ SDN</td><td class="r">50 triệu (6 giải)</td></tr>
+<tr><td><b>TTKDGP</b></td><td>Trung tâm KD Giải pháp</td><td>Doanh thu VT-CNTT, SDN</td><td class="r">20 triệu</td></tr>
+<tr><td><b>TTHT</b></td><td>Trung tâm Hạ tầng</td><td>Phát triển mới CSHT 5G</td><td class="r">30 triệu</td></tr>
+<tr><td><b>TTCSKH</b></td><td>Trung tâm CSKH</td><td>DT di động, gia hạn Autocall, GHTT</td><td class="r">20 triệu</td></tr>
+<tr><td><b>Khối Văn phòng</b></td><td>Các phòng chức năng</td><td>Doanh thu VT-CNTT toàn VTHP</td><td class="r">20 triệu</td></tr>
+</tbody><tfoot><tr><td colspan="3">Tổng tối đa</td><td class="r">290 triệu đồng</td></tr></tfoot></table></div>
+
+<h2 class="sec" id="db"><span class="n">2</span>Giải cho 17 địa bàn cấp 2</h2>
+<div class="grid">
+ <div class="card"><span class="tag">Giải 3.1</span><span class="tag o">Tối đa 6 giải</span><h3>Chuyên đề Băng rộng (BRCĐ)</h3><div class="who">Xếp hạng điểm từ cao xuống thấp</div>
+  <ul class="crit"><li><span class="w">50%</span>Hoàn thành KH PTM Fiber = TH T1 ÷ KH giao T1</li><li><span class="w">30%</span>Tăng trưởng Fiber = TH T1 ÷ BQ tháng Quý IV/2026</li><li><span class="w">20%</span>Gia hạn trả trước hiện hữu = TB GHTT thực hiện ÷ KH giao</li></ul>
+  <div class="prize"><span>Nhất ×1<b>15 triệu</b></span><span>Nhì ×2<b>10 triệu</b></span><span>Ba ×3<b>5 triệu</b></span></div>
+  <div class="cond"><b>Điều kiện:</b> PTM Fiber T1 đạt ≥ 80% KH giao <b>hoặc</b> ≥ 110% BQ Quý IV/2026.</div></div>
+ <div class="card"><span class="tag">Giải 3.2</span><span class="tag o">Tối đa 6 giải</span><h3>Chuyên đề MyTV / Mesh / Camera</h3><div class="who">Xếp hạng điểm từ cao xuống thấp</div>
+  <ul class="crit"><li><span class="w">60%</span>Hoàn thành KH PTM MyTV/Mesh/Cam = TH T1 ÷ KH giao T1</li><li><span class="w">40%</span>Tăng trưởng = TH T1 ÷ BQ tháng Quý IV/2026</li></ul>
+  <div class="prize"><span>Nhất ×1<b>15 triệu</b></span><span>Nhì ×2<b>10 triệu</b></span><span>Ba ×3<b>5 triệu</b></span></div>
+  <div class="cond"><b>Điều kiện:</b> PTM T1 đạt ≥ 80% KH giao <b>hoặc</b> ≥ 110% BQ Quý IV/2026.</div></div>
+</div>
+
+<h2 class="sec" id="kv"><span class="n">3</span>Giải cho 17 VNPT khu vực</h2>
+<div class="grid">
+ <div class="card"><span class="tag">Giải 3.3</span><span class="tag o">Tối đa 6 giải</span><h3>Chuyên đề Di động</h3><div class="who">Xếp hạng theo 1 tiêu chí</div>
+  <ul class="crit"><li><span class="w">100%</span>Hoàn thành KH doanh thu bán hàng PTM di động T1</li></ul>
+  <div class="prize"><span>Nhất ×1<b>15 triệu</b></span><span>Nhì ×2<b>10 triệu</b></span><span>Ba ×3<b>5 triệu</b></span></div>
+  <div class="cond"><b>Điều kiện:</b> doanh thu bán hàng PTM T1 đạt ≥ 80% KH.</div>
+  <div class="note">Doanh thu bán hàng PTM = doanh thu hòa mạng + bán gói cho TB PTM trong tháng kích hoạt (trả trước) và hòa mạng mới trả sau.</div></div>
+ <div class="card"><span class="tag">Giải 3.4</span><span class="tag o">Tối đa 6 giải</span><h3>Chuyên đề Số doanh nghiệp (SDN)</h3><div class="who">Xếp hạng theo 1 tiêu chí</div>
+  <ul class="crit"><li><span class="w">100%</span>Hoàn thành KH doanh thu SDN T1 (doanh thu phân bổ tháng)</li></ul>
+  <div class="prize"><span>Nhất ×1<b>15 triệu</b></span><span>Nhì ×2<b>10 triệu</b></span><span>Ba ×3<b>5 triệu</b></span></div>
+  <div class="cond"><b>Điều kiện:</b> văn bản không quy định mức tối thiểu cho giải này.</div></div>
+</div>
+
+<h2 class="sec" id="tt"><span class="n">4</span>Giải cho các Trung tâm và Khối Văn phòng</h2>
+<div class="grid">
+ <div class="card"><span class="tag">Giải 3.5</span><h3>TT Kinh doanh Giải pháp (TTKDGP)</h3><div class="who">Thưởng = 20 triệu × hệ số hoàn thành</div>
+  <ul class="crit"><li><span class="w">40%</span>Hoàn thành KH doanh thu VT-CNTT</li><li><span class="w">60%</span>Hoàn thành KH doanh thu SDN</li></ul>
+  <div class="coef"><span>≥ 98%<b>× 1,0</b></span><span>97 – 98%<b>× 0,8</b></span><span>95 – &lt;97%<b>× 0,6</b></span></div></div>
+ <div class="card"><span class="tag">Giải 3.6</span><h3>TT Hạ tầng (TTHT)</h3><div class="who">Phát triển mới cơ sở hạ tầng 5G trong tháng 1 – mục tiêu 105 CSHT</div>
+  <div class="prize"><span>80 CSHT<b>10 triệu</b></span><span>90 CSHT<b>20 triệu</b></span><span>105 CSHT<b>30 triệu</b></span></div></div>
+ <div class="card"><span class="tag">Giải 3.7</span><h3>TT Chăm sóc khách hàng (TTCSKH)</h3><div class="who">Thưởng = 20 triệu × hệ số hoàn thành</div>
+  <ul class="crit"><li><span class="w">20%</span>Hoàn thành KH doanh thu di động</li><li><span class="w">30%</span>Doanh thu gia hạn chu kỳ dài qua Autocall</li><li><span class="w">30%</span>Doanh thu gia hạn chu kỳ ngắn qua Autocall</li><li><span class="w">20%</span>Gia hạn trả trước hiện hữu (toàn VTHP)</li></ul>
+  <div class="coef"><span>≥ 98%<b>× 1,0</b></span><span>97 – 98%<b>× 0,8</b></span><span>95 – &lt;97%<b>× 0,6</b></span></div></div>
+ <div class="card"><span class="tag">Giải 3.8</span><h3>Khối Văn phòng</h3><div class="who">Thưởng = 20 triệu × hệ số hoàn thành KH doanh thu VT-CNTT toàn VTHP (KH 123.172 triệu)</div>
+  <div class="coef"><span>&gt; 98%<b>× 1,0</b></span><span>&gt; 97 – 98%<b>× 0,8</b></span><span>96 – 97%<b>× 0,6</b></span></div>
+  <div class="note">Dưới mức thấp nhất của bảng hệ số: không có thưởng.</div></div>
+</div>
+
+<h2 class="sec" id="kh"><span class="n">5</span>Kế hoạch giao tháng 01/2027</h2>
+<div class="pick"><select id="unitSel" aria-label="Chọn đơn vị"></select><span class="note" id="unitNote">Chọn đơn vị để tô sáng kế hoạch của mình.</span></div>
+<div class="grid">
+ <div><div class="tw"><table class="t" id="t1"><thead><tr><th>Địa bàn</th><th class="r">Fiber PTM</th><th class="r">GHTT</th><th class="r">MyTV/Mesh/Cam</th></tr></thead><tbody></tbody><tfoot><tr><td>VTHP</td><td class="r">4.795</td><td class="r">47.746</td><td class="r">11.369</td></tr></tfoot></table></div><div class="note">Đơn vị: thuê bao.</div></div>
+ <div><div class="tw"><table class="t" id="t2"><thead><tr><th>VNPT KV</th><th class="r">DT BH PTM di động</th><th class="r">DT SDN</th></tr></thead><tbody></tbody><tfoot><tr><td>VTHP</td><td class="r">8.677</td><td class="r">3.745,79</td></tr></tfoot></table></div><div class="note">Đơn vị: triệu đồng. DT SDN = duy trì + gia hạn/PTM (phân bổ tháng).</div></div>
+</div>
+<div class="tw" style="margin-top:14px"><table class="t"><thead><tr><th>Trung tâm</th><th>Chỉ tiêu giao</th></tr></thead><tbody>
+<tr><td><b>TTCSKH</b></td><td>DT di động 42.558 tr · Gia hạn CKD Autocall 3.700 tr · Gia hạn CKN Autocall 650 tr · GHTT 47.746 TB</td></tr>
+<tr><td><b>TTKDGP</b></td><td>DT VT-CNTT 16.389 tr · DT SDN 5.155,79 tr</td></tr>
+<tr><td><b>Khối Văn phòng</b></td><td>DT VT-CNTT toàn VTHP 123.172 tr</td></tr>
+<tr><td><b>TTHT</b></td><td>105 CSHT 5G phát triển mới</td></tr></tbody></table></div>
+
+<h2 class="sec" id="nt"><span class="n">6</span>Nguyên tắc xét giải và tổ chức thực hiện</h2>
+<div class="grid">
+ <div class="card"><h3>Xét giải cho 17 đơn vị</h3><ol class="steps" style="margin-top:10px">
+  <li>Xếp hạng điểm thành tích từ cao xuống thấp.</li>
+  <li>Đơn vị phải đạt điều kiện xét giải của từng chuyên đề.</li>
+  <li>Hạng cao nhưng không đạt điều kiện mức giải → xét xuống mức thấp hơn nếu đạt.</li>
+  <li>Số giải mỗi mức điều chỉnh theo thực tế, tổng <b>không quá 06 tập thể</b>/chuyên đề.</li></ol></div>
+ <div class="card"><h3>Ai làm gì?</h3><ul class="crit">
+  <li><span class="w">CĐ</span>Công đoàn: vận động NLĐ hưởng ứng, truyền thông trên mạng xã hội cá nhân.</li>
+  <li><span class="w">ĐV</span>Đơn vị: phổ biến tới toàn bộ CBCNV; có giải pháp, chương trình hành động cụ thể.</li>
+  <li><span class="w">ĐHKD</span>Chủ trì phát động, truyền thông; <b>điểm tin kết quả hằng ngày</b>.</li>
+  <li><span class="w">KT</span>KTKH, KTĐT, ĐHKD cung cấp số liệu; KTKH cân đối nguồn chi.</li>
+  <li><span class="w">NSTH</span>Tổng hợp kết quả, trình quyết định khen thưởng.</li></ul>
+  <div class="note">Vướng mắc: Phòng NSTH – Mrs Trần Thị Thu Hương, ĐT 0915 180999.</div></div>
+</div>
+<div class="foot">Tóm tắt từ văn bản phát động phong trào thi đua “Năm mới tiên phong – Đồng lòng quyết thắng” ngày 29/12/2026 của Viễn thông Hải Phòng. Khi xét thưởng, căn cứ văn bản gốc.</div>
+</main>
+<script>
+const DB=[['An Dương',400,4163,972],['Bạch Đằng',252,2592,635],['Cẩm Bình',267,2358,614],['Chí Linh',262,2170,695],['Đồ Sơn',195,2627,420],['Gia Thanh',258,2859,606],['Hải Dương',296,2427,634],['Kiến An',327,3878,784],['Kiến Thụy',133,1699,339],['Kim Môn',325,1829,718],['Lê Chân',372,2905,823],['Nam Thanh',278,2892,656],['Ngô Quyền',388,3190,898],['Thủy Nguyên',352,2970,816],['Tiên Lãng',185,2974,490],['Tứ Ninh',286,2749,684],['Vĩnh Bảo',219,3464,585]];
+const KV={'Cẩm Bình':[465,293.21],'Chí Linh':[341,168.75],'Gia Thanh':[436,238.83],'Hải Dương':[571,320.50],'Kim Môn':[278,346.06],'Nam Thanh':[395,300.22],'Tứ Ninh':[391,262.91],'Lê Chân':[869,301.63],'An Dương':[766,222.47],'Kiến An':[766,200.07],'Ngô Quyền':[761,302.27],'Tiên Lãng':[337,87.62],'Kiến Thụy':[201,102.11],'Vĩnh Bảo':[466,77.43],'Thủy Nguyên':[847,268.51],'Bạch Đằng':[495,115.05],'Đồ Sơn':[291,138.14]};
+const f=(n,d)=>Number(n).toLocaleString('vi-VN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+function draw(sel){
+  document.querySelector('#t1 tbody').innerHTML=DB.map(r=>'<tr'+(r[0]===sel?' class="sel"':'')+'><td>'+r[0]+'</td><td class="r">'+f(r[1])+'</td><td class="r">'+f(r[2])+'</td><td class="r">'+f(r[3])+'</td></tr>').join('');
+  document.querySelector('#t2 tbody').innerHTML=DB.map(r=>{const k=KV[r[0]];return '<tr'+(r[0]===sel?' class="sel"':'')+'><td>'+r[0]+'</td><td class="r">'+f(k[0])+'</td><td class="r">'+f(k[1],2)+'</td></tr>';}).join('');
+  const n=document.getElementById('unitNote');
+  if(sel){ const r=DB.find(x=>x[0]===sel), k=KV[sel]; n.innerHTML='<b>'+sel+'</b>: Fiber '+f(r[1])+' TB · GHTT '+f(r[2])+' TB · MyTV/Mesh/Cam '+f(r[3])+' TB · DT BH PTM di động '+f(k[0])+' tr · DT SDN '+f(k[1],2)+' tr. Điều kiện giải BRCĐ: Fiber T1 ≥ '+f(Math.ceil(r[1]*0.8))+' TB (80% KH) hoặc ≥ 110% BQ Quý IV.'; }
+  else n.textContent='Chọn đơn vị để tô sáng kế hoạch của mình.';
+}
+const us=document.getElementById('unitSel'); us.innerHTML='<option value="">— Chọn địa bàn / VNPT KV —</option>'+DB.map(r=>'<option>'+r[0]+'</option>').join('');
+us.addEventListener('change',()=>draw(us.value)); draw('');
+const links=[...document.querySelectorAll('#nav a')];
+addEventListener('scroll',()=>{ let cur=links[0]; links.forEach(a=>{ const el=document.querySelector(a.getAttribute('href')); if(el&&el.getBoundingClientRect().top<140) cur=a; }); links.forEach(a=>a.classList.toggle('on',a===cur)); },{passive:true});
+</script>
+<script>
+(function(){
+  const HS=['27da04a4b7d857d0561deb1bbdcd50c51f1b55ec801e02a24c525790c1cdc2a2','bdd8d1253d81b210be056b9fe2d27231dc425b3d890da6d5c326f408617b9270'];
+  const KEY='vnpt_hpg_auth';
+  const ss={get(){try{return sessionStorage.getItem(KEY);}catch(e){return null;}},set(v){try{v===null?sessionStorage.removeItem(KEY):sessionStorage.setItem(KEY,v);}catch(e){}}};
+  async function sha(s){ const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+  function unlock(){ document.body.classList.remove('locked'); }
+  let viaSSO=false;
+  window.vnptLogout=function(){ ss.set(null); if(viaSSO) VNPT_SSO.toPortal('logout'); else location.reload(); };
+  const sso=VNPT_SSO.start(); if(sso===false) return;
+  if(sso){ viaSSO=true; unlock(); VNPT_SSO.watch(); return; }
+  document.getElementById('toHome').style.display='none';
+  if(HS.includes(ss.get())){ unlock(); return; }
+  const f=document.getElementById('lgForm'), u=document.getElementById('lgUser'), p=document.getElementById('lgPass'), err=document.getElementById('lgErr');
+  f.addEventListener('submit',async e=>{ e.preventDefault(); err.classList.remove('show');
+    const un=u.value.trim().toLowerCase();
+    if(VNPT_SSO.isSsoUser(un)){ p.value=''; err.textContent='Tài khoản này đăng nhập qua Cổng điều hành.'; err.classList.add('show'); return; }
+    const h=await sha(un+':'+p.value);
+    if(HS.includes(h)){ ss.set(h); p.value=''; unlock(); return; }
+    p.value=''; err.textContent='Tài khoản hoặc mật khẩu không đúng.'; err.classList.add('show'); });
+})();
+</script>
+</body>
+</html>
