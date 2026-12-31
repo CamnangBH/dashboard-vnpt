@@ -1529,7 +1529,7 @@ const PROGRAMS = [
 }
 ];
 
-const MT_OK=['c-br','c-lapdat','c-dd'];
+const MT_OK=['c-br','c-dd'];
 PROGRAMS.forEach(p=>{ if(p.calc && MT_OK.indexOf(p.calc)<0) delete p.calc; });
 const PMAP = Object.fromEntries(PROGRAMS.map(p=>[p.id,p]));
 
@@ -2264,17 +2264,7 @@ const V=n=>Math.round(n||0).toLocaleString('vi-VN')+'đ';
 const num=id=>{ const el=document.getElementById(id); if(!el) return 0; const s=String(el.value).replace(/[.\s]/g,'').replace(',','.'); const x=parseFloat(s); return isFinite(x)&&x>0?x:0; };
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* Bảng giá gói Fiber/tích hợp (giá ĐÃ gồm VAT, nguồn: bảng cước BRCĐ KHCN) */
-const PKGS=[
- ['Home Internet',[['Home 1 (Không Mesh)',190000],['Home 2 (Không Mesh)',235000],['Home 3 (Không Mesh)',290000],['Home 1 (1 Mesh)',215000],['Home 1 (2 Mesh)',220000],['Home 2 (Mesh)',240000],['Home 2 (2 Mesh)',245000],['Home 3 (Mesh)',310000],['Home 3 (2 Mesh)',335000]]],
- ['Home TV (Internet + MyTV)',[['Home TV 1 (Không Mesh)',215000],['Home TV 2 (Không Mesh)',240000],['Home TV 3 (Không Mesh)',310000],['Home TV 1 (Mesh)',230000],['Home TV 2 (Mesh)',250000],['Home TV 2 (2Mesh)',265000],['Home TV 3 (Mesh)',330000],['Home TV 3 (2 Mesh)',355000],['Home TV VIP 1 (Không Mesh)',240000],['Home TV VIP1 (Mesh)',270000],['Home TV VIP3 (Mesh)',360000]]],
- ['Home Camera',[['Home Cam 1',215000],['Home Cam 2',240000],['Home Cam 3',310000],['Home Cam 1 (Mesh)',230000],['Home Cam 2 (Mesh)',250000],['Home Cam 2 (2 Mesh)',265000],['Home Cam 3 (Mesh)',330000],['Home Cam 3 (2 Mesh)',355000]]],
- ['Gói cạnh tranh / đa dịch vụ',[['Home Cam Canh',195000],['Home Cam Mật',220000],['Home Cam Sành',235000],['Home 1_M',195000],['Home TV_B',195000],['Home Sành 2',249000],['Home Đỉnh',369000]]],
- ['Khác',[['Gói khác – tự nhập giá',0]]]
-];
-const PFLAT=[]; PKGS.forEach(g=>g[1].forEach(p=>PFLAT.push({g:g[0],n:p[0],p:p[1]})));
-function comps(name){ const n=name||''; let c=0; if(/TV/.test(n)) c++; if(/(Mesh|_M)/.test(n)&&!/Không Mesh/.test(n)) c++; if(/Cam/.test(n)) c++; return c; }
-const lines=[];
-const SUBS=[['br','Băng rộng','wifi'],['lapdat','Lắp đặt dịch chuyển','users'],['dd','Di động','phone']];
+const CATALOG=[{"id":"F01","svc":"FIBER","g":"Home Internet","n":"Home 1 (Không Mesh)","spd":"300Mbps","p":{"1":190000,"3":570000,"6":1140000,"9":1710000,"12":2280000,"18":3420000,"24":4560000,"36":6840000},"tv":0,"mesh":0,"cam":0},{"id":"F02","svc":"FIBER","g":"Home Internet","n":"Home 2 (Không Mesh)","spd":"500ULM (*)","p":{"1":235000,"3":705000,"6":1410000,"9":2115000,"12":2820000},"tv":0,"mesh":0,"cam":0},{"id":"F03","svc":"FIBER","g":"Home Internet","n":"Home 3 (Không Mesh)","spd":"1Gbps","p":{"1":290000,"3":870000,"6":1740000,"9":2610000,"12":3480000},"tv":0,"mesh":0,"cam":0},{"id":"F04","svc":"FIBER","g":"Home Internet","n":"Home 1 (1 Mesh)","spd":"300Mbps","p":{"1":215000,"3":645000,"6":1290000,"9":1935000,"12":2580000,"18":3870000,"24":5160000,"36":7740000},"tv":0,"mesh":1,"cam":0},{"id":"F05","svc":"FIBER","g":"Home Internet","n":"Home 1 (2 Mesh)","spd":"300Mbps","p":{"1":220000,"3":660000,"6":1320000,"9":1980000,"12":2640000,"18":3960000,"24":5280000,"36":7920000},"tv":0,"mesh":1,"cam":0},{"id":"F06","svc":"FIBER","g":"Home Internet","n":"Home 2 (Mesh)","spd":"500ULM (*)","p":{"1":240000,"3":720000,"6":1440000,"9":2160000,"12":2880000},"tv":0,"mesh":1,"cam":0},{"id":"F07","svc":"FIBER","g":"Home Internet","n":"Home 2 (2 Mesh)","spd":"500ULM (*)","p":{"1":245000,"3":735000,"6":1470000,"9":2205000,"12":2940000},"tv":0,"mesh":1,"cam":0},{"id":"F08","svc":"FIBER","g":"Home Internet","n":"Home 3 (Mesh)","spd":"1Gbps","p":{"1":310000,"3":930000,"6":1860000,"9":2790000,"12":3720000},"tv":0,"mesh":1,"cam":0},{"id":"F09","svc":"FIBER","g":"Home Internet","n":"Home 3 (2 Mesh)","spd":"1Gbps","p":{"1":335000,"3":1005000,"6":2010000,"9":3015000,"12":4020000},"tv":0,"mesh":1,"cam":0},{"id":"F10","svc":"FIBER","g":"Home TV (Internet + MyTV)","n":"Home TV 1 (Không Mesh)","spd":"300Mbps","p":{"1":215000,"3":645000,"6":1290000,"9":1935000,"12":2580000,"18":3870000,"24":5160000,"36":7740000},"tv":1,"mesh":0,"cam":0},{"id":"F11","svc":"FIBER","g":"Home TV (Internet + MyTV)","n":"Home TV 2 (Không Mesh)","spd":"500ULM (*)","p":{"1":240000,"3":720000,"6":1440000,"9":2160000,"12":2880000},"tv":1,"mesh":0,"cam":0},{"id":"F12","svc":"FIBER","g":"Home TV (Internet + MyTV)","n":"Home TV 3 (Không Mesh)","spd":"1Gbps","p":{"1":310000,"3":930000,"6":1860000,"9":2790000,"12":3720000},"tv":1,"mesh":0,"cam":0},{"id":"F13","svc":"FIBER","g":"Home TV (Internet + MyTV)","n":"Home TV 1 (Mesh)","spd":"300Mbps","p":{"1":230000,"3":690000,"6":1380000,"9":2070000,"12":2760000,"18":4140000,"24":5520000,"36":8280000},"tv":1,"mesh":1,"cam":0},{"id":"F14","svc":"FIBER","g":"Home TV (Internet + MyTV)","n":"Home TV 2 (Mesh)","spd":"500ULM (*)","p":{"1":250000,"3":750000,"6":1500000,"9":2250000,"12":3000000},"tv":1,"mesh":1,"cam":0},{"id":"F15","svc":"FIBER","g":"Home TV (Internet + MyTV)","n":"Home TV 2 (2Mesh)","spd":"500ULM (*)","p":{"1":265000,"3":795000,"6":1590000,"9":2385000,"12":3180000},"tv":1,"mesh":1,"cam":0},{"id":"F16","svc":"FIBER","g":"Home TV (Internet + MyTV)","n":"Home TV 3 (Mesh)","spd":"1Gbps","p":{"1":330000,"3":990000,"6":1980000,"9":2970000,"12":3960000},"tv":1,"mesh":1,"cam":0},{"id":"F17","svc":"FIBER","g":"Home TV (Internet + MyTV)","n":"Home TV 3 (2 Mesh)","spd":"1Gbps","p":{"1":355000,"3":1065000,"6":2130000,"9":3195000,"12":4260000},"tv":1,"mesh":1,"cam":0},{"id":"F18","svc":"FIBER","g":"Home TV (Internet + MyTV)","n":"Home TV One","spd":"300Mbps","p":{"1":230000,"3":690000,"6":1380000,"9":2070000,"12":2760000},"tv":1,"mesh":0,"cam":1},{"id":"F19","svc":"FIBER","g":"Home TV VIP","n":"Home TV VIP 1 (Không Mesh)","spd":"300Mbps","p":{"1":240000,"3":720000,"6":1440000,"9":2160000,"12":2880000},"tv":1,"mesh":0,"cam":0},{"id":"F20","svc":"FIBER","g":"Home TV VIP","n":"Home TV VIP1 (Mesh)","spd":"300Mbps","p":{"1":270000,"3":810000,"6":1620000,"9":2430000,"12":3240000},"tv":1,"mesh":1,"cam":0},{"id":"F21","svc":"FIBER","g":"Home TV VIP","n":"Home TV VIP3 (Mesh)","spd":"500ULM (*)","p":{"1":360000,"3":1080000,"6":2160000,"9":3240000,"12":4320000},"tv":1,"mesh":1,"cam":0},{"id":"F22","svc":"FIBER","g":"Home Camera","n":"Home Cam 1","spd":"300Mbps","p":{"1":215000,"3":645000,"6":1290000,"9":1935000,"12":2580000,"18":3870000,"24":5160000,"36":7740000},"tv":0,"mesh":0,"cam":1},{"id":"F23","svc":"FIBER","g":"Home Camera","n":"Home Cam 2","spd":"500ULM (*)","p":{"1":240000,"3":720000,"6":1440000,"9":2160000,"12":2880000},"tv":0,"mesh":0,"cam":1},{"id":"F24","svc":"FIBER","g":"Home Camera","n":"Home Cam 3","spd":"1Gbps","p":{"1":310000,"3":930000,"6":1860000,"9":2790000,"12":3720000},"tv":0,"mesh":0,"cam":1},{"id":"F25","svc":"FIBER","g":"Home Camera + Mesh","n":"Home Cam 1 (Mesh)","spd":"300Mbps","p":{"1":230000,"3":690000,"6":1380000,"9":2070000,"12":2760000,"18":4140000,"24":5520000,"36":8280000},"tv":0,"mesh":1,"cam":1},{"id":"F26","svc":"FIBER","g":"Home Camera + Mesh","n":"Home Cam 2 (Mesh)","spd":"500ULM (*)","p":{"1":250000,"3":750000,"6":1500000,"9":2250000,"12":3000000},"tv":0,"mesh":1,"cam":1},{"id":"F27","svc":"FIBER","g":"Home Camera + Mesh","n":"Home Cam 2 (2 Mesh)","spd":"500ULM (*)","p":{"1":265000,"3":795000,"6":1590000,"9":2385000,"12":3180000},"tv":0,"mesh":1,"cam":1},{"id":"F28","svc":"FIBER","g":"Home Camera + Mesh","n":"Home Cam 3 (Mesh)","spd":"1Gbps","p":{"1":330000,"3":990000,"6":1980000,"9":2970000,"12":3960000},"tv":0,"mesh":1,"cam":1},{"id":"F29","svc":"FIBER","g":"Home Camera + Mesh","n":"Home Cam 3 (2 Mesh)","spd":"1Gbps","p":{"1":355000,"3":1065000,"6":2130000,"9":3195000,"12":4260000},"tv":0,"mesh":1,"cam":1},{"id":"F30","svc":"FIBER","g":"Gói cạnh tranh tấn công","n":"Home Cam Canh","spd":"300Mbps","p":{"1":195000,"3":585000,"6":1170000,"12":2340000},"tv":0,"mesh":0,"cam":1},{"id":"F31","svc":"FIBER","g":"Gói cạnh tranh tấn công","n":"Home 1_M","spd":"300Mbps","p":{"1":195000,"3":585000,"6":1170000,"12":2340000},"tv":0,"mesh":1,"cam":0},{"id":"F32","svc":"FIBER","g":"Gói cạnh tranh tấn công","n":"Home Slay_F","spd":"300ULM (*)","p":{"1":215000,"3":645000,"6":1290000,"12":2580000},"tv":0,"mesh":1,"cam":1},{"id":"F33","svc":"FIBER","g":"Gói cạnh tranh tấn công","n":"HomeTV_Eco","spd":"300Mbps","p":{"1":195000,"3":585000,"6":1170000,"12":2340000},"tv":1,"mesh":0,"cam":0},{"id":"F34","svc":"FIBER","g":"Gói cạnh tranh tấn công","n":"Home Trọn Vẹn","spd":"300Mbps","p":{"1":199000,"3":597000,"6":1194000,"12":2388000},"tv":1,"mesh":0,"cam":1},{"id":"F35","svc":"FIBER","g":"Gói cạnh tranh tấn công","n":"Home An Tâm 1","spd":"300Mbps","p":{"1":199000,"3":597000,"6":1194000,"12":2388000},"tv":0,"mesh":0,"cam":1},{"id":"F36","svc":"FIBER","g":"Gói cạnh tranh tấn công","n":"Home An Tâm 2","spd":"300Mbps","p":{"1":199000,"3":597000,"6":1194000,"12":2388000},"tv":0,"mesh":0,"cam":1},{"id":"F37","svc":"FIBER","g":"Home đa dịch vụ","n":"Home Sành 2","spd":"300Mbps","p":{"1":249000,"3":747000,"6":1494000,"12":2988000},"tv":0,"mesh":0,"cam":0},{"id":"F38","svc":"FIBER","g":"Home đa dịch vụ","n":"Home Đỉnh","spd":"500Mbps","p":{"1":369000,"3":1107000,"6":2214000,"12":4428000},"tv":1,"mesh":0,"cam":0},{"id":"F39","svc":"FIBER","g":"Home đa dịch vụ","n":"Home Hạt dẻ 1","spd":"300Mbps","p":{"1":270000,"3":810000,"6":1620000,"12":3240000},"tv":1,"mesh":0,"cam":0},{"id":"F40","svc":"FIBER","g":"Home đa dịch vụ","n":"Home Hạt dẻ 2","spd":"500Mbps","p":{"1":350000,"3":1050000,"6":2100000,"12":4200000},"tv":1,"mesh":0,"cam":0},{"id":"F41","svc":"FIBER","g":"Home CCCO","n":"Home CCCO 1 (Mesh 6)","spd":"300Mbps","p":{"1":260000,"3":780000,"6":1560000,"12":3120000,"18":4680000,"24":6240000,"36":9360000},"tv":1,"mesh":1,"cam":1},{"id":"F42","svc":"FIBER","g":"Home CCCO","n":"Home CCCO 2 (Mesh 6)","spd":"500Mbps","p":{"1":300000,"3":900000,"6":1800000,"12":3600000,"18":5400000,"24":7200000,"36":10800000},"tv":1,"mesh":1,"cam":1},{"id":"F43","svc":"FIBER","g":"Home CCCO","n":"Home CCCO 3 (Mesh 6)","spd":"1Gbps","p":{"1":360000,"3":1080000,"6":2160000,"12":4320000,"18":6480000,"24":8640000,"36":12960000},"tv":1,"mesh":1,"cam":1},{"id":"F44","svc":"FIBER","g":"Home CCCO","n":"Home CCCO 1 (Mesh 7)","spd":"300Mbps","p":{"1":270000,"3":810000,"6":1620000,"12":3240000,"18":4860000,"24":6480000,"36":9720000},"tv":1,"mesh":1,"cam":1},{"id":"F45","svc":"FIBER","g":"Home CCCO","n":"Home CCCO 2 (Mesh 7)","spd":"500Mbps","p":{"1":310000,"3":930000,"6":1860000,"12":3720000,"18":5580000,"24":7440000,"36":11160000},"tv":1,"mesh":1,"cam":1},{"id":"F46","svc":"FIBER","g":"Home CCCO","n":"Home CCCO 3 (Mesh 7)","spd":"1Gbps","p":{"1":385000,"3":1155000,"6":2310000,"12":4620000,"18":6930000,"24":9240000,"36":13860000},"tv":1,"mesh":1,"cam":1},{"id":"F47","svc":"FIBER","g":"Home XGSPON","n":"HomeX","spd":"300Mbps","p":{"1":990000,"3":2970000,"6":5940000,"12":11880000},"tv":1,"mesh":1,"cam":0},{"id":"MF-1","g":"MyTV Fix (gói App)","svc":"MYTV","kind":"mytv","n":"MyTV Flexi 1","dev":1,"p":{"1":65000,"6":390000,"13":780000}},{"id":"MF-2","g":"MyTV Fix (gói App)","svc":"MYTV","kind":"mytv","n":"MyTV Flexi 2","dev":1,"p":{"1":65000,"6":390000,"13":780000}},{"id":"MF-3","g":"MyTV Fix (gói App)","svc":"MYTV","kind":"mytv","n":"MyTV Film","dev":1,"p":{"1":65000,"6":390000,"13":780000}},{"id":"MF-4","g":"MyTV Fix (gói App)","svc":"MYTV","kind":"mytv","n":"MyTV Film +","dev":1,"p":{"1":65000,"6":390000,"13":780000}},{"id":"MF-5","g":"MyTV Fix (gói App)","svc":"MYTV","kind":"mytv","n":"MyTV VIP","dev":1,"p":{"1":95000,"6":570000,"13":1140000}},{"id":"MS-1","g":"MyTV S (gói App)","svc":"MYTV","kind":"mytv","n":"MyTV S","dev":1,"p":{"1":20000,"6":120000,"13":240000}},{"id":"MS-2","g":"MyTV S (gói App)","svc":"MYTV","kind":"mytv","n":"MyTV S1","dev":1,"p":{"1":30000,"6":180000,"13":360000}},{"id":"MS-3","g":"MyTV S (gói App)","svc":"MYTV","kind":"mytv","n":"MyTV S2","dev":1,"p":{"1":30000,"6":180000,"13":360000}},{"id":"AC-IN","g":"Add-on thiết bị Camera","svc":"CAMERA","kind":"addon","n":"Add-on 01 Camera Indoor (kèm thẻ nhớ 64G)","dev":1,"p":{"1":30000,"6":180000,"12":360000}},{"id":"AC-OUT","g":"Add-on thiết bị Camera","svc":"CAMERA","kind":"addon","n":"Add-on 01 Camera Outdoor (kèm thẻ nhớ 64G)","dev":1,"p":{"1":50000,"6":300000,"12":600000}},{"id":"CI-7","g":"Gói Camera Indoor (Cloud)","svc":"CAMERA","kind":"cloud","n":"Camera Indoor – Cloud 7","dev":1,"p":{"1":40000,"6":240000,"12":480000}},{"id":"CI-15","g":"Gói Camera Indoor (Cloud)","svc":"CAMERA","kind":"cloud","n":"Camera Indoor – Cloud 15","dev":1,"p":{"1":60000,"6":360000,"12":720000}},{"id":"CI-30","g":"Gói Camera Indoor (Cloud)","svc":"CAMERA","kind":"cloud","n":"Camera Indoor – Cloud 30","dev":1,"p":{"1":90000,"6":540000,"12":1080000}},{"id":"CO-7","g":"Gói Camera Outdoor (Cloud)","svc":"CAMERA","kind":"cloud","n":"Camera Outdoor – Cloud 7","dev":1,"p":{"1":60000,"6":360000,"12":720000}},{"id":"CO-15","g":"Gói Camera Outdoor (Cloud)","svc":"CAMERA","kind":"cloud","n":"Camera Outdoor – Cloud 15","dev":1,"p":{"1":80000,"6":480000,"12":960000}},{"id":"CO-30","g":"Gói Camera Outdoor (Cloud)","svc":"CAMERA","kind":"cloud","n":"Camera Outdoor – Cloud 30","dev":1,"p":{"1":110000,"6":660000,"12":1320000}},{"id":"AM-6","g":"Add-on Mesh","svc":"MESH","kind":"addon","n":"Add on thiết bị Mesh 6 (EW30SX, EW30S)","dev":1,"p":{"1":30000,"6":180000,"12":360000}},{"id":"TTN-CIN","g":"Mua đứt thiết bị (TTN)","svc":"CAMERA","kind":"ttn","n":"Cam IN TTN","dev":1,"p":{"ttn":789000}},{"id":"TTN-COUT","g":"Mua đứt thiết bị (TTN)","svc":"CAMERA","kind":"ttn","n":"Cam OUT TTN","dev":1,"p":{"ttn":990000}},{"id":"TTN-MESH","g":"Mua đứt thiết bị (TTN)","svc":"MESH","kind":"ttn","n":"Mesh TTN","dev":1,"p":{"ttn":699000}},{"id":"PC-1","g":"Pack Cam","svc":"CAMERA","kind":"pack","n":"Pack 01 Cam","dev":1,"p":{"1":30000,"3":90000,"6":180000,"12":360000}},{"id":"PC-3","g":"Pack Cam","svc":"CAMERA","kind":"pack","n":"Pack 03 Cam","dev":3,"p":{"1":80000,"3":240000,"6":480000,"12":960000}},{"id":"PC-5","g":"Pack Cam","svc":"CAMERA","kind":"pack","n":"Pack 05 Cam","dev":5,"p":{"1":130000,"3":390000,"6":780000,"12":1560000}},{"id":"PC-10","g":"Pack Cam","svc":"CAMERA","kind":"pack","n":"Pack 10 Cam","dev":10,"p":{"1":250000,"3":750000,"6":1500000,"12":3000000}},{"id":"PC-1O","g":"Pack Cam","svc":"CAMERA","kind":"pack","n":"Pack 01 Cam Out","dev":1,"p":{"1":40000,"3":120000,"6":240000,"12":480000}},{"id":"PC-IO","g":"Pack Cam","svc":"CAMERA","kind":"pack","n":"Pack 01 Cam In + 01 Cam Out","dev":2,"p":{"1":66000,"3":198000,"6":396000,"12":792000}},{"id":"PM-5S","g":"Pack Mesh 6","svc":"MESH","kind":"pack","n":"Pack 5*","dev":5,"p":{"1":100000,"3":300000,"6":600000,"12":900000}},{"id":"PM-10S","g":"Pack Mesh 6","svc":"MESH","kind":"pack","n":"Pack 10*","dev":10,"p":{"1":200000,"3":600000,"6":1200000,"12":1800000}},{"id":"PM-1","g":"Pack Mesh 6","svc":"MESH","kind":"pack","n":"Pack 1 Mesh 6","dev":1,"p":{"1":30000,"3":90000,"6":180000,"12":360000}},{"id":"PM-2","g":"Pack Mesh 6","svc":"MESH","kind":"pack","n":"Pack 2 Mesh 6","dev":2,"p":{"1":50000,"3":150000,"6":300000,"12":450000}},{"id":"PM-3","g":"Pack Mesh 6","svc":"MESH","kind":"pack","n":"Pack 3 Mesh 6","dev":3,"p":{"1":75000,"3":225000,"6":450000,"12":675000}},{"id":"PM-4","g":"Pack Mesh 6","svc":"MESH","kind":"pack","n":"Pack 4 Mesh 6","dev":4,"p":{"1":100000,"3":300000,"6":600000,"12":900000}}];
 const fld=(id,label,ph,val)=>'<div><label class="muted" style="font-size:12.5px;font-weight:700" for="'+id+'">'+label+'</label><br><input id="'+id+'" class="inp" inputmode="decimal" placeholder="'+(ph||'0')+'"'+(val!=null?' value="'+val+'"':'')+' style="width:100%;min-width:0"></div>';
 const card=(t,ic_,body)=>'<div class="prog" style="margin-bottom:16px"><div class="ph"><div class="pic">'+ic(ic_)+'</div><div style="flex:1"><h3 style="margin:0">'+t+'</h3></div></div><div class="pvis">'+body+'</div></div>';
 const grid=x=>'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">'+x+'</div>';
@@ -2285,92 +2275,110 @@ function out(id,rows,note){
   $('#'+id).innerHTML=(L.length?'<table class="tbl" style="font-size:13.5px"><tbody>'+L.map(r=>'<tr><td>'+r[0]+(r[3]?'<div class="muted" style="font-size:12px">'+r[3]+'</div>':'')+'</td><td class="r" style="white-space:nowrap"><b'+(r[1]<0?' style="color:#b42318"':' class="money"')+'>'+V(r[1])+'</b><div class="muted" style="font-size:11px">'+(r[2]==='l'?'Tiền lương':'Khuyến khích')+'</div></td></tr>').join('')+'</tbody></table>':'<div class="muted" style="font-size:14px">Nhập số liệu để xem kết quả.</div>')+
     '<div class="bignum" style="margin-top:12px;padding:16px 18px"><div class="v" style="font-size:32px">'+V(tl+kk)+'</div><div class="d"><b>Tổng tạm tính</b>Tiền lương: '+V(tl)+' · Khuyến khích: '+V(kk)+'</div></div>'+(note?'<p class="muted" style="font-size:12.5px;margin:10px 0 0">'+note+'</p>':'');
 }
-/* ---------- BĂNG RỘNG ---------- */
-/* Mỗi dòng: gói, chu kỳ, số TB, thứ tự TB Fiber bắt đầu (trong tháng), số DV MyTV/Mesh/Cam kèm mỗi TB, thứ tự DV bắt đầu */
-const kkF=k=>k>=10?2:k>=7?1.5:k>=4?1:0;
+/* ---------- BĂNG RỘNG: Fiber · MyTV · Mesh · Camera + GIỎ HÀNG ---------- */
+const SVCS={FIBER:['Fiber','wifi'],MYTV:['MyTV','tv'],MESH:['Mesh','router'],CAMERA:['Camera','camera'],DTCX:['ĐTC hiện hữu','calendar']};
+const CYCL={'1':'Trả hàng tháng','3':'3 tháng','6':'6 tháng','9':'9 tháng','12':'12/13 tháng','13':'13 tháng','18':'18/20 tháng','24':'24/27 tháng','36':'36/41 tháng','ttn':'Mua đứt (TTN)'};
+const CART_KEY='vnpt_coche_cart_2027';
+let CART=[]; try{ CART=JSON.parse(localStorage.getItem(CART_KEY)||'[]')||[]; }catch(e){ CART=[]; }
+const saveCart=()=>{ try{ localStorage.setItem(CART_KEY,JSON.stringify(CART)); }catch(e){} };
+const S={svc:'FIBER',id:null,cyc:'1'};
+const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const ym=d=>String(d||'').slice(0,7);
+const dmy=d=>d?d.split('-').reverse().join('/'):'';
 const kkLab=k=>k>=10?'200%':k>=7?'150%':k>=4?'100%':'0%';
 const rng=(s,n)=>n<=1?'thứ '+s:'thứ '+s+'–'+(s+n-1);
-function nextF(){ return lines.reduce((m,l)=>Math.max(m,l.fs+l.qty-1),0)+1; }
-function nextM(){ return lines.reduce((m,l)=>l.mmc?Math.max(m,l.ms+l.mmc*l.qty-1):m,0)+1; }
+const item=id=>CATALOG.find(x=>x.id===id);
+const cycKeys=it=>it?Object.keys(it.p).sort((a,b)=>(a==='ttn'?0:+a)-(b==='ttn'?0:+b)):[];
+function nextF(m,skip){ return CART.reduce((x,e)=>e!==skip&&e.svc==='FIBER'&&ym(e.date)===m?Math.max(x,e.fs+e.qty-1):x,0)+1; }
+function nextM(m,skip){ return CART.reduce((x,e)=>{ if(e===skip||ym(e.date)!==m) return x; const n=e.svc==='FIBER'?e.mmc*e.qty:(['MYTV','MESH','CAMERA'].includes(e.svc)?e.qty:0); return n?Math.max(x,e.ms+n-1):x; },0)+1; }
+/* tính 1 mục: trả về [nhãn, tiền, 'l'|'k'] */
+function calcEntry(e){
+  const R=[];
+  if(e.svc==='DTCX'){ R.push(['ĐTC trên TB hiện hữu: 2,1% × '+V(e.amt),0.021*e.amt,'l']); return R; }
+  if(e.svc==='FIBER'){
+    const dt=e.p1/(1+VAT);
+    R.push(['Fiber '+e.qty+' TB × 100% DT gói ('+V(Math.min(dt,2e6))+')',Math.min(dt,2e6)*e.qty,'l']);
+    let kk=0,parts={}; for(let k=e.fs;k<e.fs+e.qty;k++){ if(dt<2e6){ const r=k>=10?2:k>=7?1.5:k>=4?1:0; kk+=r*dt; if(r) parts[kkLab(k)]=(parts[kkLab(k)]||0)+1; } else kk+=0.5*(dt-2e6); }
+    R.push(['KK Fiber (TB '+rng(e.fs,e.qty)+(Object.keys(parts).length?': '+Object.entries(parts).map(x=>x[1]+' TB × '+x[0]).join(', '):': chưa tới TB thứ 4')+')',kk,'k']);
+    const nm=e.mmc*e.qty;
+    if(nm){ let a=0; for(let k=e.ms;k<e.ms+nm;k++) if(k>=4) a++; R.push(['MyTV/Mesh/Cam trong gói: '+nm+' DV × 50.000đ',nm*50000,'l']); R.push(['KK MyTV/Mesh/Cam trong gói (DV '+rng(e.ms,nm)+'): '+a+' × 50.000đ',a*50000,'k']); }
+    if(e.cyc>=3){ const r=e.cyc>=12?0.05:0.03; R.push(['ĐTC '+e.cyc+' tháng: '+(r*100)+'% × '+V(e.pre/(1+VAT))+'/TB',r*e.pre/(1+VAT)*e.qty,'l']); }
+    return R;
+  }
+  const ttn=e.cyc==='ttn'; let a=0; for(let k=e.ms;k<e.ms+e.qty;k++) if(k>=4) a++;
+  R.push([SVCS[e.svc][0]+(ttn?' TTN':'')+': '+e.qty+' TB × '+(ttn?'100.000đ':'50.000đ'),e.qty*(ttn?100000:50000),'l']);
+  R.push(['KK '+SVCS[e.svc][0]+' (DV '+rng(e.ms,e.qty)+'): '+a+' × '+(ttn?'100.000đ':'50.000đ'),a*(ttn?100000:50000),'k']);
+  if(!ttn&&+e.cyc>=3){ const r=+e.cyc>=12?0.05:0.03; R.push(['ĐTC '+e.cyc+' tháng: '+(r*100)+'% × '+V(e.pc/(1+VAT))+'/TB',r*e.pc/(1+VAT)*e.qty,'l']); }
+  return R;
+}
+const sumE=e=>{ const R=calcEntry(e); return {l:R.filter(r=>r[2]==='l').reduce((s,r)=>s+r[1],0),k:R.filter(r=>r[2]==='k').reduce((s,r)=>s+r[1],0)}; };
 function brHtml(){
-  const opts=PKGS.map(g=>'<optgroup label="'+g[0]+'">'+g[1].map(p=>'<option value="'+esc(p[0])+'">'+esc(p[0])+(p[1]?' – '+p[1].toLocaleString('vi-VN')+'đ':'')+'</option>').join('')+'</optgroup>').join('');
-  const L=card('① Thuê bao Fiber phát triển mới','wifi',
-    '<div class="alertbox" style="margin:0 0 12px;font-size:13.5px">'+ic('info')+'<span>Chỉ cần nhập thuê bao muốn tính và chọn <b>thứ tự</b> của nó trong tháng. VD: thuê bao này là TB Fiber <b>thứ 8</b> → hưởng KK 150%; không phải nhập 7 TB trước đó.</span></div>'+
-    grid('<div><label class="muted" style="font-size:12.5px;font-weight:700" for="cbPkg">Gói cước</label><br><select id="cbPkg" class="sel" style="width:100%">'+opts+'</select></div>'+
-      fld('cbPrice','Giá gói 1 tháng (có VAT)','190000')+
-      '<div><label class="muted" style="font-size:12.5px;font-weight:700" for="cbCyc">Chu kỳ trả trước</label><br><select id="cbCyc" class="sel" style="width:100%"><option value="1">Trả hàng tháng</option><option value="3">3 tháng</option><option value="6">6 tháng</option><option value="9">9 tháng</option><option value="12">12 tháng</option><option value="13">13 tháng</option><option value="18">18 tháng</option><option value="24">24 tháng</option></select></div>'+
-      fld('cbQty','Số thuê bao (cùng gói)','1','1')+
-      fld('cbFs','Là TB Fiber thứ mấy trong tháng (bắt đầu)','1','1')+
-      fld('cbMmc','Số DV MyTV/Mesh/Camera trong gói (mỗi TB)','0')+
-      fld('cbMs','DV MyTV/Mesh/Cam kèm là DV thứ mấy (bắt đầu)','1','1')+
-      fld('cbPrepay','Tổng tiền trả trước/TB (có VAT, để trống = giá × chu kỳ)',''))+
-    '<div id="cbHint" class="muted" style="font-size:12.5px;margin-top:8px"></div>'+
-    '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="cbAdd">'+ic('check')+'Thêm vào danh sách</button><button class="btn btn-ghost btn-sm" id="cbClear">'+ic('x')+'Xóa danh sách</button></div>'+
-    '<div id="cbList" style="margin-top:12px"></div>')+
-  card('② MyTV · Mesh · Camera · ĐTC trên thuê bao hiện hữu','router',grid(
-      fld('cbMmcEx','MyTV/Mesh/Camera PTM trên Fiber hiện hữu (TB)')+fld('cbMmcExS','… là DV thứ mấy (bắt đầu)','tự nối tiếp')+
-      fld('cbTtn','Thiết bị Mesh/Camera TTN (TB)')+fld('cbTtnS','… là DV thứ mấy (bắt đầu)','tự nối tiếp')+
-      fld('cbDtcEx','DT đóng trước trên TB hiện hữu (chưa VAT)'))+
-      '<p class="muted" style="font-size:12px;margin:8px 0 0">Thứ tự MyTV/Mesh/Camera và thiết bị TTN đánh <b>chung một dãy</b> (điều kiện từ 4 TB tính chung). Từ DV thứ 4 trở đi được cộng KK 50.000đ/TB (TTN 100.000đ/TB).</p>')+
-  card('③ Nâng cấp · hạ cấp · rời mạng · khôi phục','alert',grid(
-      fld('cbUp','Tổng chênh lệch DT nâng cấp (chưa VAT)')+fld('cbDown','Tổng chênh lệch DT hạ cấp (chưa VAT, nhập số dương)')+fld('cbChurn','Tiền lương đã nhận của TB rời mạng < 12 tháng')+fld('cbRest','Tiền rời mạng đã giảm trừ của TB khôi phục')))+
-  card('④ Gia hạn theo công đoạn (OB)','calendar',grid(
-      fld('cgCall','Cuộc kết nối thành công')+fld('cgMmc','Đơn MyTV/Mesh/Cam ≥ 3 tháng')+fld('cgH3','Đơn Home/Fiber 3 – <6 tháng')+fld('cgH6','Đơn Home/Fiber 6 – <12 tháng')+fld('cgH12','Đơn Home/Fiber ≥ 12 tháng')+fld('cgCash','Tiền thu: tiền mặt, CK, ví nghiệp vụ (đ)')+fld('cgQr','Tiền thu: QR, My VNPT, ví cá nhân ≤10 lần (đ)')));
+  const tiles='<div class="seg" id="cbSvc" style="margin-bottom:14px">'+Object.entries(SVCS).map(([k,v])=>'<button type="button" data-svc="'+k+'"'+(k===S.svc?' class="active"':'')+'>'+ic(v[1])+' '+v[0]+'</button>').join('')+'</div>';
+  const L=card('Nhập thuê bao phát triển mới','wifi',tiles+
+    '<div id="cbForm"></div><div id="cbHint" class="muted" style="font-size:12.5px;margin-top:8px"></div>'+
+    '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" id="cbAdd">'+ic('check')+'Thêm vào giỏ</button></div>'+
+    '<div class="h-sub" style="margin-top:16px">'+ic('calc')+'Tạm tính mục đang nhập</div><div id="cbNow"></div>')+
+    card('Giỏ hàng – theo dõi theo tuần, tháng','list',
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><div class="seg" id="cbPer"><button data-p="week">Tuần này</button><button data-p="month" class="active">Tháng này</button><button data-p="prev">Tháng trước</button><button data-p="all">Tất cả</button></div>'+
+    '<button class="btn btn-ghost btn-sm" id="cbCopy">'+ic('file')+'Sao chép</button><button class="btn btn-ghost btn-sm" id="cbClear">'+ic('x')+'Xóa giỏ</button></div>'+
+    '<div id="cbCart"></div><p class="muted" style="font-size:12px;margin:8px 0 0">Giỏ hàng lưu trên trình duyệt của máy này. Thứ tự TB được tự đề xuất theo tháng của ngày PTM (đếm các mục đã có trong giỏ) – có thể sửa.</p>');
   return two(L,resBox('cbRes'));
 }
-function brHint(){
-  const q=Math.max(1,Math.floor(num('cbQty'))||1), fs=Math.max(1,Math.floor(num('cbFs'))||1), m=Math.floor(num('cbMmc')), ms=Math.max(1,Math.floor(num('cbMs'))||1);
-  const fr=[]; for(let k=fs;k<fs+q;k++) fr.push(kkLab(k)); const mr=m*q; let mk=0; for(let k=ms;k<ms+mr;k++) if(k>=4) mk++;
-  const h=$('#cbHint'); if(h) h.innerHTML='Dòng này: TB Fiber <b>'+rng(fs,q)+'</b> → KK '+[...new Set(fr)].join(' / ')+(mr?' · DV MyTV/Mesh/Cam <b>'+rng(ms,mr)+'</b> → '+mk+'/'+mr+' DV được KK 50.000đ':'');
+function brForm(){
+  const svc=S.svc, f=$('#cbForm'); if(!f) return;
+  if(svc==='DTCX'){ f.innerHTML=grid(fld('cbDate','Ngày','',today())+fld('cbAmt','DT đóng trước trên TB hiện hữu (chưa VAT)')); $('#cbDate').type='date'; return; }
+  const list=CATALOG.filter(x=>x.svc===svc); if(!list.find(x=>x.id===S.id)) S.id=list[0].id;
+  const groups=[...new Set(list.map(x=>x.g))];
+  const sel='<div><label class="muted" style="font-size:12.5px;font-weight:700" for="cbPkg">Gói cước</label><br><select id="cbPkg" class="sel" style="width:100%">'+groups.map(g=>'<optgroup label="'+esc(g)+'">'+list.filter(x=>x.g===g).map(x=>'<option value="'+x.id+'"'+(x.id===S.id?' selected':'')+'>'+esc(x.n)+(x.p['1']?' – '+x.p['1'].toLocaleString('vi-VN')+'đ':x.p.ttn?' – '+x.p.ttn.toLocaleString('vi-VN')+'đ':'')+'</option>').join('')+'</optgroup>').join('')+'</select></div>';
+  const it=item(S.id); const ks=cycKeys(it); if(!ks.includes(S.cyc)) S.cyc=ks[0];
+  const cyc='<div><label class="muted" style="font-size:12.5px;font-weight:700" for="cbCyc">Chu kỳ</label><br><select id="cbCyc" class="sel" style="width:100%">'+ks.map(k=>'<option value="'+k+'"'+(k===S.cyc?' selected':'')+'>'+CYCL[k]+' – '+it.p[k].toLocaleString('vi-VN')+'đ</option>').join('')+'</select></div>';
+  const d=($('#cbDate')&&$('#cbDate').value)||today(), m=ym(d);
+  let x=sel+cyc+'<div><label class="muted" style="font-size:12.5px;font-weight:700" for="cbDate">Ngày PTM</label><br><input id="cbDate" class="inp" type="date" value="'+d+'" style="width:100%;min-width:0"></div>'+fld('cbQty','Số thuê bao (cùng gói)','1','1');
+  if(svc==='FIBER'){ const nm=(it.tv||0)+(it.mesh||0)+(it.cam||0);
+    x+=fld('cbFs','Là TB Fiber thứ mấy trong tháng','1',nextF(m))+fld('cbMmc','Số DV MyTV/Mesh/Cam trong gói (mỗi TB)','0',nm)+fld('cbMs','DV MyTV/Mesh/Cam trong gói là DV thứ mấy','1',nextM(m)); }
+  else x+=fld('cbMs','Là DV MyTV/Mesh/Cam thứ mấy trong tháng','1',nextM(m));
+  f.innerHTML=grid(x)+(svc==='FIBER'?'<div class="muted" style="font-size:12px;margin-top:6px">'+esc(it.g)+(it.spd?' · '+esc(it.spd):'')+' · trong gói: '+(['tv','mesh','cam'].filter(k=>it[k]).map(k=>({tv:'MyTV',mesh:'Mesh',cam:'Camera'})[k]).join(', ')||'chỉ Internet')+'</div>':'');
 }
-function brCompute(){
-  const R=[]; let fiberLuong=0, kkHigh=0, mmc=0, dtc3=0, dtc5=0, maxF=0; const kkT=[0,0,0], cntT=[0,0,0]; let mmcKK=0;
-  lines.forEach(l=>{ const dt=l.price/(1+VAT); const cap=Math.min(dt,2000000);
-    fiberLuong+=cap*l.qty; maxF=Math.max(maxF,l.fs+l.qty-1);
-    for(let k=l.fs;k<l.fs+l.qty;k++){ if(dt<2000000){ const t=k>=10?2:k>=7?1:k>=4?0:-1; if(t>=0){ kkT[t]+=dt; cntT[t]++; } } else kkHigh+=0.5*(dt-2000000); }
-    const nm=l.mmc*l.qty; mmc+=nm; for(let k=l.ms;k<l.ms+nm;k++) if(k>=4) mmcKK++;
-    const pre=(l.prepay||l.price*l.cyc)/(1+VAT);
-    if(l.cyc>=12) dtc5+=0.05*pre*l.qty; else if(l.cyc>=3) dtc3+=0.03*pre*l.qty; });
-  const mmcEx=Math.floor(num('cbMmcEx')), ttn=Math.floor(num('cbTtn'));
-  let nxt=nextM(); const exS=Math.floor(num('cbMmcExS'))||nxt; let exK=0; for(let k=exS;k<exS+mmcEx;k++) if(k>=4) exK++;
-  nxt=Math.max(nxt,exS+mmcEx); const tS=Math.floor(num('cbTtnS'))||nxt; let tK=0; for(let k=tS;k<tS+ttn;k++) if(k>=4) tK++;
-  const mmcAll=mmc+mmcEx;
-  R.push(['Fiber PTM: 100% DT gói tròn tháng ('+lines.reduce((s,l)=>s+l.qty,0)+' TB)',fiberLuong,'l','Trần 2.000.000đ/TB; giá chưa VAT']);
-  R.push(['MyTV/Mesh/Camera: '+mmcAll+' TB × 50.000đ',mmcAll*50000,'l']);
-  R.push(['Thiết bị TTN: '+ttn+' TB × 100.000đ',ttn*100000,'l']);
-  R.push(['ĐTC thuê bao PTM 3 – <12 tháng: 3%',dtc3,'l']); R.push(['ĐTC thuê bao PTM ≥ 12 tháng: 5%',dtc5,'l']);
-  R.push(['ĐTC trên TB hiện hữu: 2,1%',0.021*num('cbDtcEx'),'l']);
-  R.push(['KK Fiber TB thứ 4 – 6: 100% DT gói ('+cntT[0]+' TB)',kkT[0],'k',lines.length&&!cntT[0]&&!cntT[1]&&!cntT[2]?'Các TB đang nhập ở thứ tự 1–3: chưa có KK':'']);
-  R.push(['KK Fiber TB thứ 7 – 9: 150% DT gói ('+cntT[1]+' TB)',1.5*kkT[1],'k']);
-  R.push(['KK Fiber TB thứ 10 trở đi: 200% DT gói ('+cntT[2]+' TB)',2*kkT[2],'k']);
-  R.push(['KK gói DT ≥ 2 triệu: 50% phần vượt',kkHigh,'k']);
-  R.push(['KK MyTV/Mesh/Camera từ DV thứ 4: '+(mmcKK+exK)+' × 50.000đ',(mmcKK+exK)*50000,'k']);
-  R.push(['KK thiết bị TTN từ DV thứ 4: '+tK+' × 100.000đ',tK*100000,'k']);
-  const up=num('cbUp'), dn=num('cbDown');
-  R.push(['Nâng cấp gói: 100% chênh lệch (≤ 2 triệu)',Math.min(up,2e6),'l']); R.push(['Nâng cấp: 50% phần chênh lệch vượt 2 triệu',0.5*Math.max(0,up-2e6),'k']);
-  R.push(['Hạ cấp gói: 100% chênh lệch (≤ 2 triệu)',-Math.min(dn,2e6),'l']); R.push(['Hạ cấp: 50% phần vượt 2 triệu',-0.5*Math.max(0,dn-2e6),'k']);
-  R.push(['Giảm trừ TB rời mạng < 12 tháng',-num('cbChurn'),'l']); R.push(['Thuê bao khôi phục',num('cbRest'),'l']);
-  const gh=num('cgCall')*2000+num('cgMmc')*2000+num('cgH3')*2000+num('cgH6')*3000+num('cgH12')*5000;
-  R.push(['Gia hạn: kết nối & tạo đơn',gh,'l']); R.push(['Gia hạn: thu tiền 1,5%',0.015*num('cgCash'),'l']); R.push(['Gia hạn: thu tiền 1,7%',0.017*num('cgQr'),'l']);
-  brHint();
-  out('cbRes',R,'Doanh thu tính lương chưa gồm VAT (giá gói chia 1,1). KK Fiber tính theo thứ tự TB đã chọn: thứ 1–3 không có KK; 4–6: 100%; 7–9: 150%; từ thứ 10: 200%. MyTV/Mesh/Camera và TTN đánh chung một dãy thứ tự, từ DV thứ 4 được KK.');
+function readForm(){
+  const svc=S.svc, date=($('#cbDate')||{}).value||today();
+  if(svc==='DTCX') return {svc,date,amt:num('cbAmt'),name:'ĐTC trên TB hiện hữu'};
+  const it=item(S.id), cyc=S.cyc, qty=Math.max(1,Math.floor(num('cbQty'))||1), ms=Math.max(1,Math.floor(num('cbMs'))||1);
+  if(svc==='FIBER') return {svc,date,name:it.n,id:it.id,cyc:+cyc,qty,p1:it.p['1']||Math.round(it.p[cyc]/(+cyc)),pre:it.p[cyc],fs:Math.max(1,Math.floor(num('cbFs'))||1),mmc:Math.floor(num('cbMmc')),ms};
+  return {svc,date,name:it.n,id:it.id,cyc:cyc==='ttn'?'ttn':+cyc,qty,pc:it.p[cyc],ms};
 }
-function brList(){
-  $('#cbList').innerHTML=lines.length?'<table class="tbl" style="font-size:13px"><thead><tr><th>Gói</th><th class="r">Giá/tháng</th><th class="r">Chu kỳ</th><th class="r">TB Fiber</th><th class="r">KK Fiber</th><th class="r">DV kèm</th><th></th></tr></thead><tbody>'+
-    lines.map((l,i)=>{ const fr=[]; for(let k=l.fs;k<l.fs+l.qty;k++) fr.push(kkLab(k)); const nm=l.mmc*l.qty;
-      return '<tr><td>'+esc(l.name)+'</td><td class="r">'+V(l.price)+'</td><td class="r">'+(l.cyc===1?'Tháng':l.cyc+'T')+'</td><td class="r">'+rng(l.fs,l.qty)+'</td><td class="r">'+[...new Set(fr)].join(' / ')+'</td><td class="r">'+(nm?nm+' DV ('+rng(l.ms,nm)+')':'—')+'</td><td class="r"><button class="btn btn-ghost btn-sm" data-cbdel="'+i+'">'+ic('x')+'</button></td></tr>'; }).join('')+'</tbody></table>':'<div class="muted" style="font-size:13px">Chưa có thuê bao trong danh sách – chọn gói, thứ tự rồi bấm “Thêm vào danh sách”.</div>';
-  const f=$('#cbFs'), m=$('#cbMs'); if(f) f.value=nextF(); if(m) m.value=nextM();
+function rowsTable(R){ return '<table class="tbl" style="font-size:13px"><tbody>'+R.filter(r=>r[1]).map(r=>'<tr><td>'+r[0]+'</td><td class="r" style="white-space:nowrap"><b class="money">'+V(r[1])+'</b><div class="muted" style="font-size:11px">'+(r[2]==='l'?'Tiền lương':'Khuyến khích')+'</div></td></tr>').join('')+'</tbody></table>'; }
+function brNow(){ const e=readForm(); const R=calcEntry(e); const s=sumE(e);
+  $('#cbNow').innerHTML=rowsTable(R)+'<div class="tier ok" style="margin-top:8px">'+ic('cash')+'<span>Mục này: <b class="money">'+V(s.l+s.k)+'</b> (lương '+V(s.l)+' · KK '+V(s.k)+')</span></div>';
+  const h=$('#cbHint'); if(!h) return;
+  if(e.svc==='FIBER') h.innerHTML='TB Fiber <b>'+rng(e.fs,e.qty)+'</b> → KK '+[...new Set(Array.from({length:e.qty},(_,i)=>kkLab(e.fs+i)))].join(' / ')+(e.mmc?' · DV trong gói <b>'+rng(e.ms,e.mmc*e.qty)+'</b>':'');
+  else if(e.svc!=='DTCX') h.innerHTML='DV MyTV/Mesh/Cam <b>'+rng(e.ms,e.qty)+'</b> → từ DV thứ 4 được KK';
+  else h.innerHTML='';
 }
-function brPkgSync(){ const p=PFLAT.find(x=>x.n===$('#cbPkg').value); if(!p) return; $('#cbPrice').value=p.p||''; $('#cbMmc').value=comps(p.n); }
-/* ---------- LẮP ĐẶT ---------- */
-const LD=[['Fiber',150000],['MyTV fix',45000],['IMS, ĐTCĐ',45000],['Mesh',75000],['Camera Indoor',75000],['Camera Outdoor',150000],['TSL',150000]];
-const KTG=[['Đúng hạn',1],['Vượt ≤ 4 giờ',0.7],['Vượt 4 – 8 giờ',0.5],['Vượt > 8 giờ',0]];
-function ldHtml(){
-  const t='<div class="tblwrap"><table class="tbl" style="font-size:13.5px"><thead><tr><th>Dịch vụ (đơn giá)</th>'+KTG.map(k=>'<th class="r">'+k[0]+' (Ktg '+String(k[1]).replace('.',',')+')</th>').join('')+'</tr></thead><tbody>'+
-    LD.map((d,i)=>'<tr><td><b>'+d[0]+'</b><div class="muted" style="font-size:12px">'+d[1].toLocaleString('vi-VN')+'đ/TB</div></td>'+KTG.map((k,j)=>'<td class="r"><input id="ld'+i+'_'+j+'" class="inp" inputmode="numeric" placeholder="0" style="width:70px;min-width:0;text-align:right"></td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-  return two(card('Sản lượng lắp đặt, dịch chuyển trong tháng','users',t+'<p class="muted" style="font-size:12.5px">Lương = Đơn giá × Sản lượng × Ktg. Không tính TB dùng thử, trải nghiệm; ngày ghi nhận là ngày hoàn thành lắp đặt.</p>'),resBox('ldRes'));
+let PER='month';
+function weekStart(d){ const x=new Date(d+'T00:00:00'); const w=(x.getDay()+6)%7; x.setDate(x.getDate()-w); return x; }
+const fmtD=x=>String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0');
+function inPer(e){ const t=today(), m=ym(t); if(PER==='all') return true; if(PER==='month') return ym(e.date)===m;
+  if(PER==='prev'){ const d=new Date(t+'T00:00:00'); d.setDate(1); d.setMonth(d.getMonth()-1); return ym(e.date)===d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+  return weekStart(e.date).getTime()===weekStart(t).getTime(); }
+function brCart(){
+  const L=CART.map((e,i)=>({e,i,s:sumE(e)})).filter(o=>inPer(o.e)).sort((a,b)=>a.e.date<b.e.date?-1:1);
+  const W={}, M={}; L.forEach(o=>{ const ws=weekStart(o.e.date), we=new Date(ws); we.setDate(ws.getDate()+6); const wk='Tuần '+fmtD(ws)+' – '+fmtD(we); const mk='Tháng '+o.e.date.slice(5,7)+'/'+o.e.date.slice(0,4);
+    [[W,wk],[M,mk]].forEach(([o2,k])=>{ o2[k]=o2[k]||{l:0,k:0,n:0}; o2[k].l+=o.s.l; o2[k].k+=o.s.k; o2[k].n++; }); });
+  const sumT=(o,t)=>Object.keys(o).length?'<div class="h-sub">'+t+'</div><table class="tbl" style="font-size:13px"><thead><tr><th>Kỳ</th><th class="r">Mục</th><th class="r">Lương</th><th class="r">KK</th><th class="r">Tổng</th></tr></thead><tbody>'+Object.entries(o).map(([k,v])=>'<tr><td>'+k+'</td><td class="r">'+v.n+'</td><td class="r">'+V(v.l)+'</td><td class="r">'+V(v.k)+'</td><td class="r"><b class="money">'+V(v.l+v.k)+'</b></td></tr>').join('')+'</tbody></table>':'';
+  $('#cbCart').innerHTML=L.length?'<table class="tbl" style="font-size:13px"><thead><tr><th>Ngày</th><th>Dịch vụ · gói</th><th class="r">Thứ tự</th><th class="r">Tổng</th><th></th></tr></thead><tbody>'+
+    L.map(o=>{ const e=o.e; const ord=e.svc==='FIBER'?'Fiber '+rng(e.fs,e.qty):(e.svc==='DTCX'?'—':'DV '+rng(e.ms,e.qty));
+      return '<tr><td>'+dmy(e.date)+'</td><td><b>'+SVCS[e.svc][0]+'</b> · '+esc(e.name)+(e.qty?' × '+e.qty:'')+(e.cyc?' · '+(CYCL[String(e.cyc)]||e.cyc):'')+'</td><td class="r">'+ord+'</td><td class="r"><b class="money">'+V(o.s.l+o.s.k)+'</b></td><td class="r"><button class="btn btn-ghost btn-sm" data-cbdel="'+o.i+'">'+ic('x')+'</button></td></tr>'; }).join('')+'</tbody></table>'+sumT(W,'Tổng theo tuần')+sumT(M,'Tổng theo tháng')
+    :'<div class="muted" style="font-size:13px">Chưa có mục nào trong kỳ đang chọn.</div>';
+  const tl=L.reduce((s,o)=>s+o.s.l,0), tk=L.reduce((s,o)=>s+o.s.k,0);
+  const cnt=k=>L.filter(o=>o.e.svc===k).reduce((s,o)=>s+(o.e.qty||0),0);
+  $('#cbRes').innerHTML='<div class="muted" style="font-size:13px;margin-bottom:8px">Giỏ hàng · '+({week:'Tuần này',month:'Tháng này',prev:'Tháng trước',all:'Tất cả'})[PER]+'</div>'+
+    '<table class="tbl" style="font-size:13.5px"><tbody>'+[['Fiber','FIBER'],['MyTV','MYTV'],['Mesh','MESH'],['Camera','CAMERA']].map(x=>'<tr><td>'+x[0]+'</td><td class="r"><b>'+cnt(x[1])+'</b> TB</td></tr>').join('')+'</tbody></table>'+
+    '<div class="bignum" style="margin-top:12px;padding:16px 18px"><div class="v" style="font-size:30px">'+V(tl+tk)+'</div><div class="d"><b>Tổng giỏ hàng</b>Tiền lương: '+V(tl)+' · Khuyến khích: '+V(tk)+'</div></div>'+
+    '<p class="muted" style="font-size:12px;margin:10px 0 0">DT tính lương chưa VAT. KK Fiber theo thứ tự TB (thứ 4–6: 100%, 7–9: 150%, từ 10: 200%; gói ≥ 2 triệu: 50% phần vượt). MyTV/Mesh/Cam và TTN đánh chung một dãy, từ DV thứ 4 được KK. Tính 1 DV/TB kể cả pack nhiều thiết bị.</p>';
 }
-function ldCompute(){ const R=LD.map((d,i)=>{ let s=0,n=0; KTG.forEach((k,j)=>{ const q=num('ld'+i+'_'+j); n+=q; s+=q*d[1]*k[1]; }); return [d[0]+': '+n+' TB',s,'l']; }); out('ldRes',R,'Đơn giá theo mục 6 – Lắp đặt dịch chuyển, cơ chế BRCĐ 2027.'); }
+function cartText(){ const L=CART.filter(inPer); let t='GIỎ HÀNG THỬ TÍNH LƯƠNG BRCĐ\n'; let T=0; L.forEach(e=>{ const s=sumE(e); T+=s.l+s.k; t+=dmy(e.date)+' · '+SVCS[e.svc][0]+' · '+e.name+(e.qty?' × '+e.qty:'')+': '+V(s.l+s.k)+'\n'; }); return t+'TỔNG: '+V(T); }
+function brAll(){ brNow(); brCart(); }
+
 /* ---------- DI ĐỘNG ---------- */
 function ddHtml2(){
   return two(card('① Phát triển thuê bao','phone',grid(fld('cdPtm','TB PTM đạt điều kiện (20.000đ)')+fld('cdMnp','TB MNP đạt điều kiện (50.000đ)')+fld('cdHs','Trong đó TB HSSV/công nhân 15–30 tuổi (+20.000đ)')))+
@@ -2390,24 +2398,28 @@ function ddCompute(){
   out('cdRes',R,'Mốc 10 triệu đồng của gói chu kỳ dài tính trên tổng DT bán gói chu kỳ dài trên TB trả trước + trả sau PTM. TB trả trước phải đạt đủ ĐK1 – ĐK4.');
 }
 /* ---------- KHUNG ---------- */
+const SUBS=[['br','Băng rộng','wifi'],['dd','Di động','phone']];
 function build(){
   const v=$('#view-calc');
-  v.innerHTML='<div class="page-head"><div class="pic">'+ic('calc')+'</div><div><h2>THỬ TÍNH LƯƠNG – THÁNG 01/2027</h2><p>Băng rộng (cơ chế 2027) · Lắp đặt dịch chuyển · Di động</p></div></div>'+
+  v.innerHTML='<div class="page-head"><div class="pic">'+ic('calc')+'</div><div><h2>THỬ TÍNH LƯƠNG – THÁNG 01/2027</h2><p>Băng rộng: Fiber · MyTV · Mesh · Camera (bảng cước 22/12/2026) có giỏ hàng theo tuần, tháng · Di động</p></div></div>'+
     '<div class="subtabs" role="tablist">'+SUBS.map(s=>'<button class="subtab" data-sub="'+s[0]+'">'+ic(s[2])+s[1]+'</button>').join('')+'</div>'+
-    '<div class="subpanel" data-sub="br">'+brHtml()+'</div><div class="subpanel" data-sub="lapdat">'+ldHtml()+'</div><div class="subpanel" data-sub="dd">'+ddHtml2()+'</div>'+
-    '<style>@media(max-width:900px){#view-calc .ct-two{grid-template-columns:1fr!important}}</style>';
+    '<div class="subpanel" data-sub="br">'+brHtml()+'</div><div class="subpanel" data-sub="dd">'+ddHtml2()+'</div>'+
+    '<style>@media(max-width:900px){#view-calc .ct-two{grid-template-columns:1fr!important}}#view-calc #cbSvc button{display:inline-flex;align-items:center;gap:6px}</style>';
   $$('.subtab',v).forEach(b=>b.addEventListener('click',()=>subClick('calc',b.dataset.sub)));
-  const all=()=>{ brCompute(); ldCompute(); ddCompute(); };
-  v.addEventListener('input',e=>{ if(e.target.id==='cbPkg') return; all(); });
-  $('#cbPkg').addEventListener('change',()=>{ brPkgSync(); all(); });
-  $('#cbAdd').addEventListener('click',()=>{ const price=num('cbPrice'); if(!price){ $('#cbPrice').focus(); return; }
-    lines.push({name:$('#cbPkg').value,price,cyc:+$('#cbCyc').value,qty:Math.max(1,Math.floor(num('cbQty'))||1),fs:Math.max(1,Math.floor(num('cbFs'))||1),mmc:Math.floor(num('cbMmc')),ms:Math.max(1,Math.floor(num('cbMs'))||1),prepay:num('cbPrepay')}); $('#cbQty').value=1; brList(); all(); });
-  $('#cbClear').addEventListener('click',()=>{ lines.length=0; brList(); all(); });
-  v.addEventListener('click',e=>{ const d=e.target.closest('[data-cbdel]'); if(d){ lines.splice(+d.dataset.cbdel,1); brList(); all(); }});
-  v.addEventListener('change',e=>{ if(e.target.id==='cbCyc') all(); });
-  brPkgSync(); brList(); all();
+  brForm(); brAll(); ddCompute();
+  $('#cbSvc').addEventListener('click',e=>{ const b=e.target.closest('[data-svc]'); if(!b) return; S.svc=b.dataset.svc; $$('#cbSvc button').forEach(x=>x.classList.toggle('active',x===b)); brForm(); brNow(); });
+  v.addEventListener('change',e=>{ const id=e.target.id;
+    if(id==='cbPkg'){ S.id=e.target.value; brForm(); brNow(); }
+    else if(id==='cbCyc'){ S.cyc=e.target.value; brNow(); }
+    else if(id==='cbDate'){ const m=ym(e.target.value); if($('#cbFs')) $('#cbFs').value=nextF(m); if($('#cbMs')) $('#cbMs').value=nextM(m); brNow(); } });
+  v.addEventListener('input',e=>{ if(e.target.closest('#view-calc [data-sub="dd"]')) ddCompute(); else if(e.target.closest('#cbForm')) brNow(); });
+  $('#cbAdd').addEventListener('click',()=>{ const e=readForm(); if(e.svc==='DTCX'&&!e.amt){ $('#cbAmt').focus(); return; } CART.push(e); saveCart(); brForm(); brAll(); });
+  $('#cbPer').addEventListener('click',e=>{ const b=e.target.closest('[data-p]'); if(!b) return; PER=b.dataset.p; $$('#cbPer button').forEach(x=>x.classList.toggle('active',x===b)); brCart(); });
+  $('#cbClear').addEventListener('click',()=>{ CART=CART.filter(e=>!inPer(e)); saveCart(); brForm(); brAll(); });
+  $('#cbCopy').addEventListener('click',()=>{ const t=cartText(); try{ navigator.clipboard.writeText(t); }catch(e){} const b=$('#cbCopy'); b.lastChild.textContent='Đã sao chép'; setTimeout(()=>{ b.lastChild.textContent='Sao chép'; },1500); });
+  v.addEventListener('click',e=>{ const d=e.target.closest('[data-cbdel]'); if(d){ CART.splice(+d.dataset.cbdel,1); saveCart(); brForm(); brAll(); } });
 }
-const PRESET={'c-br':'br','c-lapdat':'lapdat','c-dd':'dd'};
+const PRESET={'c-br':'br','c-dd':'dd'};
 let built=false;
 window.MTC={
   has:id=>!!PRESET[id],
